@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دستیار فیتر پایپینگ</title>
+<meta name="claude:search" content="ابزار فارسی برای فیترهای پایپینگ: شابلون برنچ و سرِ هدر با ترسیم در مقیاس واقعی، آفست و رولینگ آفست، زانوی میتر، وزن و شیب و انبساط حرارتی. شبیه دفترچهٔ محاسبات کارگاهی.">
+<meta name="author" content="سعید امامی"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="theme-color" content="#0e6a70"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فیتر">
+<style>
+:root{--bg:#e8ece8;--card:#f8faf7;--ink:#17262e;--mut:#5b6b72;--line:#c3ccc6;--ac:#0e6a70;--hot:#b4540a;--acbg:#d4e8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191d;--card:#18232a;--ink:#e4ecea;--mut:#92a3a8;--line:#2c3c44;--ac:#4cc3c8;--hot:#f0a35a;--acbg:#1d3a3e}}
+:root[data-theme="dark"]{--bg:#11191d;--card:#18232a;--ink:#e4ecea;--mut:#92a3a8;--line:#2c3c44;--ac:#4cc3c8;--hot:#f0a35a;--acbg:#1d3a3e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;max-width:900px;margin-inline:auto;padding:0 .8rem 3rem}
+h1{font-size:1.5rem;font-weight:800;margin:1rem 0 .2rem}
+.sub{color:var(--mut);margin:0 0 .8rem;font-size:.9rem}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding:.3rem 0 .6rem;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;font:600 .9rem Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;padding:.45rem .9rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:var(--card)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem;margin-bottom:.8rem}
+h2{font-size:1.05rem;margin:0 0 .6rem;font-weight:800}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.6rem}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:.15rem}
+input,select,textarea{font:600 1rem Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;padding:.4rem .5rem;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:left}
+.r{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding:.35rem 0}
+.r b{color:var(--ac)}.r b.hot{color:var(--hot);font-size:1.35rem}
+.note{font-size:.82rem;color:var(--mut);margin:.5rem 0 0}.warn{color:var(--hot);font-weight:600}
+.sheet{overflow-x:auto;background:repeating-linear-gradient(0deg,transparent 0 9px,var(--line) 9px 10px),repeating-linear-gradient(90deg,transparent 0 9px,var(--line) 9px 10px);background-color:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem}
+svg.tpl{display:block;min-width:620px;width:100%;height:auto;direction:ltr}
+table{border-collapse:collapse;width:100%;font-size:.88rem;direction:ltr;text-align:center}
+td,th{border:1px solid var(--line);padding:.2rem .3rem}th{background:var(--acbg)}
+.tw{overflow-x:auto}
+@media print{nav,.noprint,h1,.sub{display:none}body{background:#fff;color:#000}svg.tpl{width:var(--w);min-width:0}}
+details{border-top:1px solid var(--line);padding:.3rem 0}summary{cursor:pointer;font-weight:700;padding:.35rem 0}pre{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;overflow-x:auto;font:600 .82rem/1.8 ui-monospace,Consolas,monospace;white-space:pre;margin:.4rem 0}details p{margin:.4rem 0}
+</style>
+</head>
+<body>
+<h1>دستیار فیتر پایپینگ</h1>
+<p class="sub">طراح و سازنده: <b>سعید امامی</b></p>
+<p class="sub">همهٔ ابعاد به میلی‌متر. قبل از برش، اعداد را با نقشه و کارگاه تطبیق دهید.</p>
+<p id="diag" class="warn" style="margin:.2rem 0 .5rem">جاوااسکریپت اجرا نشده است، برای همین محاسبات و شکل‌ها دیده نمی‌شوند. فایل را مستقیم در Safari یا Chrome باز کنید، نه در پیش‌نمایش فایل یا برنامهٔ پیام‌رسان.</p>
+<nav id="tabs"></nav>
+
+<section class="pane on" id="p0">
+<div class="card"><h2>مشخصات اتصال</h2><div class="g">
+<label>سایز هدر (اینچ)<select id="hS"></select></label>
+<label>قطر خارجی هدر<input id="hD" type="number" step="any" inputmode="decimal"></label>
+<label>سایز برنچ (اینچ)<select id="bS"></select></label>
+<label>قطر خارجی برنچ<input id="bD" type="number" step="any" inputmode="decimal"></label>
+<label>زاویهٔ برنچ با هدر (۲۰ تا ۹۰)<input id="ang" type="number" value="90" step="any"></label>
+<label>آفست محور برنچ (۰ = هم‌مرکز)<input id="off" type="number" step="any" value="0"></label><label>تعداد ایستگاه<select id="div"><option>12</option><option selected>16</option><option>24</option></select></label>
+</div></div>
+<div id="bOut"></div>
+</section>
+
+
+
+<section class="pane" id="p2">
+<div class="card"><h2>آفست و رولینگ آفست</h2><div class="g">
+<label>سایز لوله (اینچ)<select id="oS"></select></label>
+<label>جابه‌جایی افقی H<input id="oH" type="number" step="any" value="600"></label>
+<label>جابه‌جایی عمودی V<input id="oV" type="number" step="any" value="400"></label>
+<label>زاویهٔ زانو<select id="oA"><option>45</option><option>60</option><option>30</option><option>22.5</option><option>90</option></select></label>
+<label>نوع زانو<select id="oT"><option value="1.5">بلند (LR)</option><option value="1">کوتاه (SR)</option></select></label>
+<label>گپ ریشه (هر درز)<input id="oG" type="number" step="any" value="3"></label>
+</div><div id="oOut" style="margin-top:.6rem"></div></div>
+</section>
+
+<section class="pane" id="p3">
+<div class="card"><h2>زانوی میتر</h2><div class="g">
+<label>سایز لوله (اینچ، تا ۶۴)<select id="mS"></select></label><label>ضخامت استاندارد<select id="mSch"><option value="std" selected>STD</option><option value="xs">XS</option><option value="40">Sch 40</option><option value="80">Sch 80</option><option value="160">Sch 160</option><option value="x">دستی</option></select></label><label>ضخامت جداره (mm)<input id="mW" type="number" step="any" value="7.11"></label><label>شعاع استاندارد خم<select id="mK"><option value="1">۱D (SR، کوتاه)</option><option value="1.5" selected>۱٫۵D (LR، بلند)</option><option value="2">۲D</option><option value="3">۳D</option><option value="4">۴D</option><option value="5">۵D</option><option value="6">۶D</option><option value="8">۸D</option><option value="10">۱۰D</option><option value="x">دستی</option></select></label><label>قطر خارجی OD<input id="mD" type="number" step="any" value="168.3"></label>
+<label>شعاع خم (mm)<input id="mR" type="number" step="any" value="252"></label>
+<label>زاویهٔ کل خم<input id="mAg" type="number" step="any" value="90"></label>
+<label>شعاع خم مربوط به<select id="mRb"><option value="c">خط مرکز</option><option value="i">داخل خم</option><option value="o">پشت خم</option></select></label><label>تعداد قطعه (۳ تکه = ۲ درز)<input id="mN" type="number" min="2" step="1" value="3"></label><label>لولهٔ مستقیم اضافه هر سر (اختیاری)<input id="mT" type="number" step="any" value="0"></label><label>گپ ریشهٔ هر درز<input id="mG" type="number" step="any" value="0"></label>
+</div><div id="mOut" style="margin-top:.6rem"></div></div>
+<details class="card"><summary style="font-weight:800">جدول استاندارد اندازه‌ها و شعاع‌ها تا ۶۴ اینچ (برای انتخاب سایز، روی ردیف بزنید)</summary><div class="tw" id="mTab" style="margin-top:.5rem"></div><p class="note">قطر خارجی طبق ASME B36.10M و B36.19M است (از NPS 14 به بالا، OD برابر NPS است). شعاع‌ها بر پایهٔ اندازهٔ اسمی (NPS) بر حسب mm است. برای NPS 1 و کوچک‌تر، فیتینگ آهنگری B16.9 مقادیر خاص کاتالوگی دارد. ضخامت‌ها بر حسب mm است و برای سایزهای بالای ۲۴ فقط STD و XS آمده است.</p></details>
+</section>
+
+
+
+<section class="pane" id="p7">
+<div class="card"><h2>مخروط و ریدیوسر: هم‌مرکز و غیرهم‌مرکز (گسترده کامل)</h2><div class="g">
+<label>سایز بزرگ (اینچ)<select id="rS1"></select></label>
+<label>سایز کوچک (اینچ)<select id="rS2"></select></label>
+<label>قطر خارجی بزرگ<input id="rA" type="number" step="any" value="168.3"></label>
+<label>قطر خارجی کوچک (۰ = مخروط کامل)<input id="rB" type="number" step="any" value="114.3"></label>
+<label>طول ریدیوسر H (پیش‌فرض: جدول ASME B16.9)<input id="rL" type="number" step="any" value="140"></label>
+<label>مبنای قطر گسترده<select id="rM"><option value="m" selected>قطر میانگین</option><option value="o">قطر خارجی</option><option value="i">قطر داخلی</option></select></label>
+<label>ضخامت جداره<input id="rW" type="number" step="any" value="0"></label>
+<label>تعداد تقسیم<select id="rN"><option>12</option><option selected>24</option><option>36</option></select></label>
+<label style="flex-direction:row;align-items:center;gap:.5rem;color:var(--ink)"><input id="rLn" type="checkbox" style="width:auto"> خطوط تقسیم و مولدها را هم نشان بده</label>
+</div><div id="rOut" style="margin-top:.6rem"></div></div>
+</section>
+<section class="pane" id="p8">
+<div class="card"><h2>PCD و وتر سوراخ‌های فلنج</h2><div class="g">
+<label>استاندارد فلنج (پر کردن خودکار)<select id="pcC"><option value="x">دستی</option><option value="150" selected>ASME B16.5 کلاس 150</option><option value="300">ASME B16.5 کلاس 300</option></select></label>
+<label>سایز فلنج (اینچ)<select id="pcZ"></select></label>
+<label>PCD قطر دایرهٔ سوراخ‌ها (mm)<input id="pcP" type="number" step="any" value="190.5"></label>
+<label>تعداد سوراخ n<input id="pcN" type="number" min="2" step="1" value="8"></label>
+<label>قطر سوراخ (mm)<input id="pcH" type="number" step="any" value="19.1"></label>
+<label>قطر خارجی فلنج OD (mm، اختیاری)<input id="pcO" type="number" step="any" value="228.6"></label>
+<label>جای سوراخ اول<select id="pcS"><option value="s" selected>دو سوراخ دو طرف خط مرکز عمودی (استاندارد فلنج)</option><option value="t">یک سوراخ روی خط مرکز بالا</option><option value="x">زاویهٔ دستی</option></select></label>
+<label>زاویهٔ دستی سوراخ اول (درجه از محور X، خلاف ساعت)<input id="pcA" type="number" step="any" value="0"></label>
+</div></div>
+<div class="card"><h2>محاسبهٔ معکوس: PCD از روی اندازهٔ گرفته‌شده</h2><div class="g">
+<label>وتر مرکز تا مرکز دو سوراخ مجاور (mm)<input id="pcR" type="number" step="any" placeholder="اختیاری"></label>
+<label>فاصلهٔ بیرونی لبه تا لبهٔ دو سوراخ مقابل (n زوج)<input id="pcE" type="number" step="any" placeholder="اختیاری"></label>
+<label>فاصلهٔ داخلی لبه تا لبهٔ دو سوراخ مقابل (n زوج)<input id="pcI" type="number" step="any" placeholder="اختیاری"></label>
+</div></div>
+<div id="pcOut"></div>
+</section>
+<section class="pane" id="p9">
+<div class="card"><h2>مخروط‌تراشی روی دستگاه تراش</h2>
+<p class="note" style="margin:0 0 .6rem">قطر بزرگ و کوچک و فاصله (طول مخروط) را بدهید تا زاویه را بگیرید. حالت‌های دیگر هم هست. همهٔ مقادیر یک‌واحدند (mm یا اینچ).</p><div class="g">
+<label>چه چیزی را حساب کنیم؟<select id="ltM"><option value="a" selected>زاویه (از قطر بزرگ، قطر کوچک و طول)</option><option value="d">قطر کوچک (از قطر بزرگ، زاویه و طول)</option><option value="D">قطر بزرگ (از قطر کوچک، زاویه و طول)</option><option value="L">طول مخروط (از دو قطر و زاویه)</option></select></label>
+<label>واحد<select id="ltU"><option value="mm" selected>میلی‌متر</option><option value="in">اینچ</option></select></label>
+<label>قطر بزرگ D<input id="ltD" type="number" step="any" value="50"></label>
+<label>قطر کوچک d<input id="ltd" type="number" step="any" value="30"></label>
+<label>طول مخروط L (موازی محور)<input id="ltL" type="number" step="any" value="100"></label>
+<label>طول کل قطعه بین مرکزها (برای آفست توپی، اختیاری)<input id="ltW" type="number" step="any" value="250"></label>
+<label>زاویه: درجه<input id="ltA" type="number" step="any" value="0"></label>
+<label>زاویه: دقیقه<input id="ltI" type="number" step="any" value="0"></label>
+<label>زاویه: ثانیه<input id="ltS" type="number" step="any" value="0"></label>
+<label>زاویهٔ واردشده، کدام است؟<select id="ltT"><option value="h" selected>نیم‌زاویه (هر طرف نسبت به محور)</option><option value="i">زاویهٔ کل مخروط</option></select></label>
+<label>مخروط استاندارد (جایگزین زاویه)<select id="ltP"></select></label>
+</div><div id="ltOut" style="margin-top:.6rem"></div></div>
+</section>
+<section class="pane" id="p4">
+<div class="card"><h2>وزن و حجم</h2><div class="g">
+<label>قطر خارجی<input id="wD" type="number" step="any" value="114.3"></label>
+<label>ضخامت جداره<input id="wT" type="number" step="any" value="6.02"></label>
+<label>طول (متر)<input id="wL" type="number" step="any" value="6"></label></div><div id="wOut"></div></div>
+<div class="card"><h2>شیب لوله</h2><div class="g">
+<label>طول افقی<input id="sL" type="number" step="any" value="12000"></label>
+<label>شیب (درصد)<input id="sP" type="number" step="any" value="0.5"></label></div><div id="sOut"></div></div>
+<div class="card"><h2>انبساط حرارتی</h2><div class="g">
+<label>طول (متر)<input id="eL" type="number" step="any" value="30"></label>
+<label>اختلاف دما (°C)<input id="eT" type="number" step="any" value="100"></label>
+<label>جنس<select id="eM"><option value="12">فولاد کربنی</option><option value="17.3">استنلس ۳۰۴</option><option value="16.5">مس</option><option value="23">آلومینیوم</option></select></label></div><div id="eOut"></div></div>
+<div class="card"><h2>طول خم لوله</h2><div class="g">
+<label>شعاع خم<input id="bR" type="number" step="any" value="300"></label>
+<label>زاویه (°)<input id="bA" type="number" step="any" value="90"></label></div><div id="bkOut"></div></div>
+<div class="card"><h2>تبدیل میلی‌متر به اینچ</h2><label>میلی‌متر<input id="iM" type="number" step="any" value="168.3"></label><div id="iOut"></div></div>
+</section>
+
+<section class="pane" id="p6">
+<div class="card"><h2>راهنمای استفاده</h2>
+<p class="note" style="margin-top:0">همهٔ ورودی‌ها میلی‌متر و زاویه‌ها درجه‌اند. نتایج با تغییر هر عدد فوراً به‌روز می‌شوند. هر بخش را باز کنید تا فرمول‌ها و نکته‌هایش را ببینید.</p>
+<details open><summary>چاپ و استفاده از شابلون‌ها</summary>
+<p>شابلون‌ها با اندازهٔ واقعی (۱:۱) رسم شده‌اند. از منوی چاپ مرورگر، گزینهٔ Save as PDF یا چاپ مستقیم را بزنید و مقیاس را روی ۱۰۰٪ بگذارید. صفحهٔ چاپ فقط شابلون‌ها را نشان می‌دهد. طول شابلون برابر محیط لوله است. اگر از A4 بزرگ‌تر بود، روی کاغذ رول یا ورق نازک چاپ یا با اعداد جدول علامت بزنید. شابلون را دور لوله بپیچید، دو لبه را روی هم بیندازید و نقاط را علامت بزنید.</p></details>
+
+<details><summary>۱. شابلون برنچ و سوراخ هدر</summary>
+<p>R شعاع هدر، r شعاع برنچ، α زاویهٔ برنچ با هدر (۹۰ = تی)، e آفست محور برنچ و θ زاویهٔ ایستگاه دور برنچ است.</p>
+<pre dir="ltr">s(θ) = [ √(R² − (r·sinθ + e)²) − r·cosθ·cosα ] / sinα
+عمق برش d(θ) = s_max − s(θ)
+محیط شابلون C = π × OD برنچ</pre>
+<p>برای سوراخ روی هدر:</p>
+<pre dir="ltr">X = s·sinα + r·cosθ·cosα
+Y = r·sinθ + e
+Z = s·cosα − r·cosθ·sinα   (در امتداد محور هدر)
+کمان = R·atan2(Y, X)       (روی محیط هدر)</pre>
+<p><b>روش کار:</b> سر برنچ را صاف ببرید. شابلون را دور آن ببندید و منحنی قرمز را علامت بزنید و ببرید. عمق هر ایستگاه از لبهٔ صاف اندازه گرفته می‌شود. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. لبهٔ چپ (صفر) سمت زاویهٔ باز و وسط شابلون سمت زاویهٔ تیز است. برای سوراخ هدر، تقاطع خط‌چین‌ها را روی نقطهٔ برخورد محور برنچ و هدر بگذارید. شرط: قطر برنچ (با آفست) داخل سطح هدر بماند.</p></details>
+
+<details><summary>۲. آفست و رولینگ آفست</summary>
+<pre dir="ltr">T (آفست واقعی)  = √(H² + V²)
+Travel (مایل)   = T / sinα
+پیشروی در راستای خط اصلی = T / tanα
+تیک‌آف زانو     = k × NPS × 25.4 × tan(α/2)    (k=1.5 بلند، 1 کوتاه)
+طول برش قطعهٔ مایل = Travel − 2 × تیک‌آف − 2 × گپ</pre>
+<p>H و V جابه‌جایی افقی و عمودی بین دو خط‌اند. برای آفست ساده V را صفر بگذارید. هر دو زانو هم‌زاویه و هم‌صفحه باشند.</p></details>
+
+<details><summary>۳. زانوی میتر (قطعه‌بندی)</summary>
+<p>Θ زاویهٔ کل، Np تعداد قطعه، N = Np − ۱ تعداد درز، R شعاع خط مرکز، r شعاع لوله و g گپ ریشه است. ۳ تکه یعنی ۲ درز.</p>
+<pre dir="ltr">β = Θ / (2N)                  زاویهٔ هر برش از خط عمود
+قطعهٔ میانی:  خط مرکز = 2R·tanβ
+              پشت خم  = 2(R + r)·tanβ − g     (طول صاف‌بری)
+              داخل خم = 2(R − r)·tanβ − g
+قطعهٔ انتهایی: خط مرکز = دنباله + R·tanβ
+              پشت خم  = دنباله + (R + r)·tanβ − g/2
+عمق برش هر سر   w(s) = r·tanβ·(1 − cos(s/r))   s = فاصله روی محیط از پشت خم
+ارتفاع قطعه روی خط s = طول صاف‌بری − w(s)  (انتها)
+                      = طول صاف‌بری − 2w(s) (میانی)
+فاصلهٔ سر تا تقاطع محورها = دنباله + R·tan(Θ/2)</pre>
+<p><b>سایز و شعاع استاندارد:</b> سایز لوله را از ۱/۲ تا ۶۴ اینچ انتخاب کنید. قطر خارجی (ASME B36.10M و B36.19M) و ضخامت STD، XS، Sch 40، Sch 80 و Sch 160 (در سایزهایی که تعریف شده) خودکار پر می‌شود. شعاع استاندارد (۱D تا ۱۰D بر پایهٔ NPS) هم خودکار حساب می‌شود، یا دستی بنویسید. وزن هر قطعه با ۰٫۰۲۴۶۶×t×(OD−t) کیلوگرم بر متر ضرب در طول خط مرکز به‌دست می‌آید.</p><p>اگر شعاع خم را روی داخل خم یا پشت خم دارید، گزینهٔ «شعاع خم مربوط به» را عوض کنید تا برنامه آن را به خط مرکز تبدیل کند. برای هر قطعه یک شابلون و یک انیمیشن جدا نشان داده می‌شود (حداکثر ۱۲ قطعه). قطعات اول و آخر یکسان‌اند و قطعات میانی هم یکسان. عدد قرمز عمق برش از لبهٔ صاف و عدد آبی ارتفاع باقی‌ماندهٔ قطعه روی همان خط است.</p></details>
+
+<details><summary>۴. تب مخروط و ردیوسر (هم‌مرکز و غیرهم‌مرکز)</summary><p>این تب هم ردیوسر لوله و هم مخروط ناقص و کامل را می‌سازد. سایز بزرگ و کوچک را انتخاب کنید تا قطرها و طول H استاندارد (ASME B16.9) پر شود، یا اعداد را دستی بنویسید. قطر کوچک ۰ یعنی مخروط کامل. برای هر دو حالت هم‌مرکز و غیرهم‌مرکز: شماتیک، انیمیشن، گستردهٔ ۱:۱ با اندازه‌ها، جدول مختصات، ابعاد ورق خام، مساحت و وزن تقریبی داده می‌شود.</p><p>D1 قطر بزرگ، D2 قطر کوچک، L طول محوری و t ضخامت است. اگر مبنا «میانگین» باشد از هر قطر t و اگر «داخلی» باشد 2t کم می‌شود. گسترده روی همین قطرها رسم می‌شود.</p>
+<pre dir="ltr">هم‌مرکز (کمان‌های دقیق):
+مولد = √(L² + ((D1 − D2)/2)²)
+R1 = مولد × D1 / (D1 − D2)      R2 = مولد × D2 / (D1 − D2)
+φ = π × D1 / R1                 وتر = 2R·sin(φ/2)
+
+غیرهم‌مرکز (مثلث‌بندی):
+c = (D1 − D2)/2     (جابه‌جایی مرکز دایرهٔ کوچک)
+P_k = (R1·cosθ, R1·sinθ, 0)
+Q_k = (c + R2·cosθ, R2·sinθ, L)
+مولد g_k = |P_k Q_k|   ، قطر مثلث = |Q_k P_(k+1)|
+سمت صاف: g = L     سمت مقابل: g = √(L² + (D1 − D2)²)</pre>
+<p>در غیرهم‌مرکز، مثلث‌ها یکی‌یکی با طول‌های واقعی در صفحه پهن می‌شوند. هرچه تعداد تقسیم بیشتر باشد، منحنی دقیق‌تر است. درز را روی سمت صاف ایستگاه ۰ بگذارید. جدول مختصات هر نقطه را از مبدأ ابتدای لبهٔ بزرگ می‌دهد. گسترده همیشه یک تکه است (فقط یک درز).</p><p><b>انیمیشن (در همهٔ تب‌های شابلون):</b> در تب‌های انشعاب، میتر و مخروط ناقص، ورق گسترده با خم ثابت دور محور لوله می‌پیچد تا به شکل واقعی لوله یا مخروط برسد و دوباره باز می‌شود. ناحیهٔ خاکستری ضایعات و خط نارنجی خط برش است.</p><p><b>مخروط:</b> ورق مخروطی تخت با چرخاندن هر وجه حول مولد مشترکش به اندازهٔ زاویهٔ واقعی بین دو وجه جمع می‌شود. خط درز در حالت جمع‌شده دقیقاً به لبهٔ مقابل می‌رسد. با نوار پایین شکل، هر درصدی از گسترده‌شدن را ببینید.</p></details>
+
+<details><summary>۵. PCD و وتر سوراخ‌های فلنج</summary>
+<p>P = قطر دایرهٔ سوراخ‌ها (PCD)، n = تعداد سوراخ، k = تعداد پله بین دو سوراخ، d = قطر سوراخ.</p>
+<pre dir="ltr">زاویهٔ بین دو سوراخ مجاور = 360° / n
+وتر (مرکز تا مرکز) دو سوراخ با k پله = P · sin(k·180° / n)
+طول کمان بین دو سوراخ مجاور = π·P / n
+مختصات سوراخ i:  X = (P/2)·cos θi ،  Y = (P/2)·sin θi
+θi = θ0 + i·360°/n    (استاندارد فلنج: θ0 = 90° − 180°/n)
+PCD از وتر = وتر / sin(180°/n)
+فاصلهٔ بیرونی لبه تا لبه (n زوج) = P + d     داخلی = P − d</pre>
+<p>در فلنج استاندارد هیچ سوراخی روی خط مرکز نیست و دو سوراخ دو طرف خط مرکز عمودی قرار می‌گیرند. داده‌های سایز و PCD و تعداد پیچ از ASME B16.5 کلاس ۱۵۰ و ۳۰۰ است. قبل از ساخت با مشخصات پروژه (spec) یا کاتالوگ فلنج تطبیق دهید. شابلون چاپ‌شده دقیقاً ۱:۱ است، پس تنظیم مقیاس چاپ روی ۱۰۰٪ باشد.</p></details>
+<details><summary>۶. مخروط‌تراشی روی دستگاه تراش</summary>
+<p>D = قطر بزرگ، d = قطر کوچک، L = طول مخروط در راستای محور، α = نیم‌زاویه (بین مولد و محور).</p>
+<pre dir="ltr">tan α = (D − d) / (2L)
+d = D − 2L·tan α        D = d + 2L·tan α        L = (D − d) / (2·tan α)
+زاویهٔ کل مخروط = 2α
+شیب روی قطر T = (D − d)/L     نسبت مخروط = 1 : L/(D − d)
+مخروط بر فوت = 12·T (in/ft)
+جابه‌جایی مرغک (دقیق) S = Lw · sin α      (Lw = طول قطعه بین دو مرکز)
+فرمول ساده  S ≈ Lw · tan α = (D − d)/2 · Lw/L
+اسلاید فوقانی نسبت به کراس‌اسلاید = 90° − α</pre>
+<p>اسلاید فوقانی باید روی نیم‌زاویهٔ α (نه زاویهٔ کل) تنظیم شود. برخی دستگاه‌ها صفر مدرج را روی راستای محور و برخی روی راستای عرضی دارند. هر دو مقدار در خروجی آمده است، پس به مدرج دستگاه خودتان نگاه کنید. مخروط‌های استاندارد (۱:۱۰، ۱:۲۰، ۷:۲۴، NPT و Morse) از جدول نسبت‌ها خوانده می‌شوند و زاویه از رابطهٔ α = arctan(T/2) حساب می‌شود. بخش «حساسیت» نشان می‌دهد هر ۰٫۰۱ خطا در قطر یا طول، زاویه را چند ثانیه تغییر می‌دهد. قبل از ساخت، یک مخروط آزمایشی بتراشید و با گیج، ساینوس‌بار یا ساعت اندیکاتور بررسی کنید.</p></details>
+<details><summary>۷. ابزارها</summary>
+<pre dir="ltr">وزن فولاد (kg/m) = 0.02466 × t × (OD − t)
+حجم داخلی (L/m) = (OD − 2t)² × 7.854×10⁻⁴
+تغییر طول  ΔL = α × L × ΔT      (α×10⁻⁶: فولاد کربنی 12، استنلس 17.3، مس 16.5، آلومینیوم 23)
+اختلاف ارتفاع شیب = طول × درصد ÷ 100
+طول کمان خم = π × R × θ / 180
+اینچ = mm ÷ 25.4   (گرد‌شده به ۱/۱۶)</pre>
+<p>وزن با چگالی فولاد ۷٫۸۵ حساب شده و وزن با آب = فولاد + آب داخل لوله است. انبساط حرارتی را برای طراحی لوپ و تکیه‌گاه با محاسبات رسمی طراحی تأیید کنید.</p></details>
+
+<details><summary>نکته‌ها و محدودیت‌ها</summary>
+<p>محاسبات روی قطر خارجی هستند و پخ جوش، ضخامت لبه و انقباض جوش را حساب نمی‌کنند. اگر لازم است، گپ را کمی بیشتر بگیرید. ابعاد فیتینگ‌ها مطابق ASME B16.9 و برای سنجش عددی است. برای فیتینگ‌های غیراستاندارد، رده‌های سنگین یا فلنج، عدد کاتالوگ را «دستی» بزنید. قبل از برش، یک‌بار شابلون را روی کاغذ امتحان کنید و اندازه‌ها را با نقشه تطبیق دهید.</p></details>
+<details><summary>نصب روی آیفون و استفاده بدون اینترنت</summary>
+<p>۱. فایل‌ها را یک‌بار روی یک آدرس <b>https</b> بگذارید (مثلاً GitHub Pages که رایگان است؛ مراحل در فایل README-iPhone.txt داخل زیپ است). ۲. آن آدرس را با <b>Safari</b> باز کنید و چند ثانیه صبر کنید تا بالای صفحه بنویسد «آمادهٔ استفاده بدون اینترنت ✓». ۳. دکمهٔ Share و بعد Add to Home Screen را بزنید. ۴. برای آزمایش، حالت هواپیما را روشن کنید و برنامه را از صفحهٔ اصلی باز کنید.</p>
+<p>بعد از این، دیگر اینترنت لازم نیست. هر وقت اینترنت داشته باشید و برنامه را باز کنید، نسخهٔ جدید (اگر باشد) در پس‌زمینه ذخیره می‌شود و دفعهٔ بعد استفاده می‌شود. برنامه‌های نصب‌شده روی صفحهٔ اصلی مشمول پاک‌شدن خودکار داده‌های Safari بعد از ۷ روز بی‌استفاده نمی‌شوند.</p></details>
+<details><summary>رفع مشکل و به‌روزرسانی</summary><p>اگر تغییرات جدید دیده نمی‌شوند، با اینترنت این دکمه را بزنید. حافظهٔ پنهان پاک می‌شود و آخرین نسخه بارگذاری می‌شود. شمارهٔ نسخه در پایین صفحه نوشته شده است.</p><button id="clr" style="font:600 .95rem Vazirmatn,Tahoma,sans-serif;padding:.5rem 1rem;border:1.5px solid var(--ac);background:var(--ac);color:var(--card);border-radius:6px;cursor:pointer">پاک کردن حافظهٔ پنهان و بارگذاری مجدد</button></details>
+<p class="note">طراح و سازنده: سعید امامی</p>
+</div>
+</section>
+
+<footer class="sub" style="text-align:center;margin-top:1.5rem">طراحی و ساخت: سعید امامی | نسخهٔ ۱۹</footer>
+<script>
+const NPS=[["1/2",21.3],["3/4",26.7],["1",33.4],["1¼",42.2],["1½",48.3],["2",60.3],["2½",73],["3",88.9],["4",114.3],["5",141.3],["6",168.3],["8",219.1],["10",273.1],["12",323.9],["14",355.6],["16",406.4],["18",457.2],["20",508],["24",609.6]];
+const NOM=[.5,.75,1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,14,16,18,20,24];
+const $=i=>document.getElementById(i),v=i=>parseFloat($(i).value)||0;
+const f=(x,d=1)=>isFinite(x)?String(+x.toFixed(d)):"—";
+const R=(l,x,c="")=>`<div class="r"><span>${l}</span><b dir="ltr" class="${c}">${x}</b></div>`;
+const D=Math.PI/180;
+function fill(id,def){$(id).innerHTML=NPS.map((n,i)=>`<option value="${i}">${n[0]}″</option>`).join("");$(id).value=def}
+fill("hS",10);fill("bS",8);fill("oS",8);
+const REDH=[38,38,51,51,64,76,89,89,102,127,140,152,178,203,330,356,381,508,508];fill("rS1",10);fill("rS2",8);$("rA").value=NPS[10][1];$("rB").value=NPS[8][1];$("rL").value=REDH[10];
+$("rS1").onchange=()=>{$("rA").value=NPS[$("rS1").value][1];$("rL").value=REDH[$("rS1").value];run()};$("rS2").onchange=()=>{$("rB").value=NPS[$("rS2").value][1];run()};
+const MSR=[["1/2",.5,21.3,2.77,3.73,2.77,3.73,4.78],["3/4",.75,26.7,2.87,3.91,2.87,3.91,5.56],["1",1,33.4,3.38,4.55,3.38,4.55,6.35],["1¼",1.25,42.2,3.56,4.85,3.56,4.85,6.35],["1½",1.5,48.3,3.68,5.08,3.68,5.08,7.14],["2",2,60.3,3.91,5.54,3.91,5.54,8.74],["2½",2.5,73,5.16,7.01,5.16,7.01,9.53],["3",3,88.9,5.49,7.62,5.49,7.62,11.13],["3½",3.5,101.6,5.74,8.08,5.74,8.08,null],["4",4,114.3,6.02,8.56,6.02,8.56,13.49],["5",5,141.3,6.55,9.53,6.55,9.53,15.88],["6",6,168.3,7.11,10.97,7.11,10.97,18.26],["8",8,219.1,8.18,12.7,8.18,12.7,23.01],["10",10,273.1,9.27,12.7,9.27,15.09,28.58],["12",12,323.9,9.53,12.7,10.31,17.48,33.32]];
+const BIGW={14:[11.13,19.05,35.71],16:[12.7,21.44,40.49],18:[14.27,23.83,45.24],20:[15.09,26.19,50.01],24:[17.48,30.96,59.54]};
+[14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,52,56,60,64].forEach(n=>{const b=BIGW[n]||[null,null,null];MSR.push([String(n),n,+(n*25.4).toFixed(1),9.53,12.7,b[0],b[1],b[2]])});
+const MS=MSR.map(a=>({l:a[0],n:a[1],od:a[2],w:{std:a[3],xs:a[4],"40":a[5],"80":a[6],"160":a[7]}}));
+function mApply(){const m=MS[+$("mS").value],sc=$("mSch").value;$("mD").value=m.od;if(sc!="x"&&m.w[sc])$("mW").value=m.w[sc];if($("mK").value!="x"){$("mR").value=f(+$("mK").value*m.n*25.4,1);$("mRb").value="c"}}
+$("mS").innerHTML=MS.map((m,i)=>`<option value="${i}">${m.l}″</option>`).join("");$("mS").value=11;
+$("mS").onchange=()=>{mApply();run()};$("mSch").onchange=()=>{mApply();run()};$("mK").onchange=()=>{mApply();run()};
+$("mR").addEventListener("input",()=>{$("mK").value="x"});$("mW").addEventListener("input",()=>{$("mSch").value="x"});
+mApply();
+$("mTab").innerHTML='<table><tr><th>NPS ″</th><th>OD</th><th>STD</th><th>XS</th><th>SR 1D</th><th>LR 1.5D</th><th>2D</th><th>3D</th><th>5D</th></tr>'+MS.map((m,i)=>`<tr data-i="${i}" style="cursor:pointer"><td><b>${m.l}</b></td><td>${m.od}</td><td>${m.w.std}</td><td>${m.w.xs}</td>${[1,1.5,2,3,5].map(k=>`<td>${f(k*m.n*25.4,1)}</td>`).join("")}</tr>`).join("")+'</table>';
+$("mTab").onclick=e=>{const tr=e.target.closest?e.target.closest("tr"):null;if(tr&&tr.dataset.i!=null){$("mS").value=tr.dataset.i;mApply();run();const el=$("mOut");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}};
+
+$("hD").value=NPS[10][1];$("bD").value=NPS[8][1];
+[["hS","hD"],["bS","bD"]].forEach(([s,d])=>$(s).onchange=()=>{$(d).value=NPS[$(s).value][1];run()});
+const names=["شابلون برنچ","آفست","میتر","مخروط و ردیوسر","PCD","مخروط‌تراشی","ابزارها","راهنما"];
+$("tabs").innerHTML=names.map((n,i)=>`<button data-i="${i}" class="${i?"":"on"}">${n}</button>`).join("");
+let ACT=0,OUT={};$("tabs").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;ACT=+i;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.i==i));document.querySelectorAll(".pane").forEach((p,j)=>p.classList.toggle("on",j==i))};
+
+function sheet(C,fn,n){
+ const pts=[];let H=0;
+ for(let k=0;k<=72;k++){const d=fn(k*Math.PI/36);pts.push([C*k/72,d]);H=Math.max(H,d)}
+ const fs=Math.max(4,C/48),W=C+20;let st="";
+ for(let k=0;k<=n;k++){const d=fn(2*Math.PI*k/n),x=C*k/n;
+  st+=`<line x1="${x}" y1="0" x2="${x}" y2="${d}" stroke="var(--ac)" stroke-width=".4"/><text x="${x}" y="${-fs*.5}" font-size="${fs*.85}" text-anchor="middle" fill="var(--mut)">${f(C*k/n,1)}</text><text x="${x}" y="${d+fs*1.1}" font-size="${fs}" text-anchor="middle" fill="var(--hot)" font-weight="700">${f(d,1)}</text>`}
+ const p=pts.map(q=>q.join(",")).join(" ");
+ return {H,pts,svg:`<div class="sheet"><svg class="tpl" style="--w:${W}mm" viewBox="-10 ${-fs*2} ${W} ${H+fs*5}"><polygon points="0,0 ${p} ${C},0" fill="var(--acbg)"/><line x1="0" y1="0" x2="${C}" y2="0" stroke="var(--ink)" stroke-width=".8"/><polyline points="${p}" fill="none" stroke="var(--hot)" stroke-width="1.2"/>${st}</svg></div>`}
+}
+function branch(){
+ const Rh=v("hD")/2,r=v("bD")/2,e=v("off"),a=Math.min(90,Math.max(20,v("ang")))*D,n=+$("div").value,o=$("bOut"),sn=Math.sin(a),cs=Math.cos(a);
+ if(r<=0||r+Math.abs(e)>Rh){o.innerHTML='<div class="card warn">قطر برنچ (با آفست) باید داخل سطح هدر بماند: قطر برنچ ≤ قطر هدر.</div>';return}
+ const s=t=>(Math.sqrt(Rh*Rh-(r*Math.sin(t)+e)**2)-r*Math.cos(t)*cs)/sn;
+ let sm=-1e9;for(let k=0;k<360;k++)sm=Math.max(sm,s(k*D));
+ const C=2*Math.PI*r,sh=sheet(C,t=>sm-s(t),n);let rows="";
+ for(let k=0;k<n;k++){const t=2*Math.PI*k/n,sx=s(t),X=sx*sn+r*Math.cos(t)*cs,Y=r*Math.sin(t)+e,Z=sx*cs-r*Math.cos(t)*sn;
+  rows+=`<tr><td>${k+1}</td><td>${f(C*k/n,1)}</td><td>${f(sm-sx,1)}</td><td>${f(Z,1)}</td><td>${f(Rh*Math.atan2(Y,X),1)}</td></tr>`}
+ const hp=[],SP=[],P=t=>{const sx=s(t),X=sx*sn+r*Math.cos(t)*cs,Y=r*Math.sin(t)+e;return[Rh*Math.atan2(Y,X),-(sx*cs-r*Math.cos(t)*sn)]};
+ for(let k=0;k<72;k++)hp.push(P(k*Math.PI/36));
+ for(let k=0;k<n;k++)SP.push(P(2*Math.PI*k/n));
+ const xs=hp.map(q=>q[0]),ys=hp.map(q=>q[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),fs=Math.max(3.5,Math.max(mxx-mnx,mxy-mny)/38);
+ const x0=Math.min(mnx,0)-fs*7,x1=mxx+fs*3,y0=mny-fs*7,y1=mxy+fs*3,yt=mny-fs*1.5,xl=mnx-fs*1.5;
+ const hs=hp.map(q=>q.map(z=>f(z,2)).join(",")).join(" "),ux=new Set,uy=new Set;let dd="";
+ SP.forEach((q,k)=>{const ax=f(q[0],1),az=f(-q[1],1);
+  if(!ux.has(ax)){ux.add(ax);dd+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[0]}" y2="${yt}" stroke="var(--ac)" stroke-width=".25" stroke-dasharray="1.5 1.5"/><text transform="translate(${q[0]+fs*.3} ${yt-fs*.3}) rotate(-90)" font-size="${fs*.8}" fill="var(--ink)">${ax}</text>`}
+  if(!uy.has(az)){uy.add(az);dd+=`<line x1="${q[0]}" y1="${q[1]}" x2="${xl}" y2="${q[1]}" stroke="var(--ac)" stroke-width=".25" stroke-dasharray="1.5 1.5"/><text x="${xl-fs*.3}" y="${q[1]+fs*.3}" font-size="${fs*.8}" text-anchor="end" fill="var(--ink)">${az}</text>`}
+  dd+=`<circle cx="${q[0]}" cy="${q[1]}" r="${fs*.3}" fill="var(--hot)"/><text x="${q[0]+fs*.5}" y="${q[1]-fs*.4}" font-size="${fs*.9}" font-weight="700" fill="var(--hot)">${k+1}</text>`});
+ const hole=`<div class="sheet"><svg class="tpl" style="--w:${x1-x0}mm;min-width:0;max-width:560px;margin:auto" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><polygon points="${hs}" fill="var(--acbg)" stroke="var(--hot)" stroke-width="1.2"/><line x1="${x0}" x2="${x1}" y1="0" y2="0" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/><line x1="0" x2="0" y1="${y0}" y2="${y1}" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/>${dd}</svg></div>`;
+ const spP=cylSpec(r,sh.H+Math.max(2*r,60),t=>sm-s(t),null,null),vbp=cylVb(spP);anReg("bp",u=>cylSvg(spP,u,vbp));const ymn=Math.min(...hp.map(q=>q[1])),ymx=Math.max(...hp.map(q=>q[1])),pdh=Math.max(30,Rh*.6),spH=cylSpec(Rh,ymx-ymn+2*pdh,null,null,hp.map(q=>[q[0],q[1]-ymn+pdh])),vbh=cylVb(spH);anReg("bh",u=>cylSvg(spH,u,vbh));
+ OUT.branch={polylines:[[[0,0]].concat(sh.pts.map(q=>[q[0],-q[1]])).concat([[C,0]]),hp.map(q=>[q[0]-mnx+C+60,-q[1]])]};
+ o.innerHTML=`<div class="card"><h2>شابلون برش سر برنچ (دور برنچ بپیچید، ۱:۱)</h2>${sh.svg}
+ <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون دور برنچ</h2>${anHtml("bp",vbp)}<p class="note noprint">خط بالا = لبهٔ صاف لوله. عدد قرمز = مقدار برش از لبه. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. لبهٔ چپ (صفر) سمت زاویهٔ باز و وسط شابلون سمت زاویهٔ تیز است.</p></div>
+ <div class="card"><h2>شابلون سوراخ روی هدر (باز شده، ۱:۱)</h2>${hole}
+ <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون سوراخ دور هدر</h2>${anHtml("bh",vbh)}${R("عرض شابلون هدر (در جهت محیط)",f(mxx-mnx,1))}${R("ارتفاع شابلون هدر (در امتداد محور)",f(mxy-mny,1))}<p class="note">تقاطع خط‌چین‌های خاکستری = نقطهٔ برخورد محور برنچ با هدر. عدد‌های بالا = فاصلهٔ کمانی هر ایستگاه از خط بالای هدر (خط‌چین عمودی). عدد‌های کنار = فاصله در امتداد محور هدر از محور برنچ (خط‌چین افقی). شمارهٔ قرمز = ردیف همان ایستگاه در جدول.</p></div>
+ <div class="card"><h2>مشخصات و جدول ایستگاه‌ها</h2>${R("محیط برنچ (طول شابلون)",f(C,1))}${R("بیشترین عمق برش",f(sh.H,1),"hot")}${R("فاصلهٔ محور هدر تا نوک بلندتر",f(sm,1))}
+ ${C>297?'<p class="note warn">طول شابلون بیشتر از A4 است. از کاغذ رول یا ورق نازک استفاده کنید.</p>':""}
+ <div class="tw"><table><tr><th>#</th><th>فاصله روی محیط (mm)</th><th>برش از لبه</th><th>سوراخ هدر: در امتداد محور</th><th>سوراخ هدر: کمان از بالا</th></tr>${rows}</table></div></div>`;anWireX("bp");anWireX("bh");
+}
+function dm(x1,x2,y,t,c){c=c||"var(--ac)";return `<g stroke="${c}" stroke-width="1.5"><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/><line x1="${x1}" x2="${x1}" y1="${y-6}" y2="${y+6}"/><line x1="${x2}" x2="${x2}" y1="${y-6}" y2="${y+6}"/></g><text x="${(x1+x2)/2}" y="${y-8}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}" stroke="none">${t}</text>`}
+function tri(x,y,w,h,A,B,C,hot){const s=Math.min(w?230/w:1e9,h?130/h:1e9),W=w*s,H=h*s;
+ return `<polygon points="${x},${y} ${x+W},${y} ${x+W},${y-H}" fill="var(--acbg)" stroke="var(--ink)" stroke-width="1.5"/><line x1="${x}" y1="${y}" x2="${x+W}" y2="${y-H}" stroke="${hot?"var(--hot)":"var(--ac)"}" stroke-width="3"/><text x="${x+W/2}" y="${y+17}" text-anchor="middle" font-size="13" fill="var(--ink)">${A}</text><text x="${x+W+6}" y="${y-H/2}" font-size="13" fill="var(--ink)">${B}</text><text x="${x+W/2-6}" y="${y-H/2-8}" text-anchor="end" font-size="13" font-weight="700" fill="var(--hot)">${C}</text>`}
+function offset(){
+ const n=NOM[$("oS").value],al=+$("oA").value,a=al*D,tk=+$("oT").value*n*25.4*Math.tan(a/2),H=v("oH"),V=v("oV"),T=Math.hypot(H,V),tr=T/Math.sin(a),run=T/Math.tan(a);
+ $("oOut").innerHTML=`<div class="sheet"><svg class="tpl" style="min-width:0" viewBox="0 0 640 200">${tri(20,170,H,V,"H "+f(H,1),"V "+f(V,1),"T "+f(T,1))}${tri(350,170,run,T,"پیشروی "+f(run,1),"T "+f(T,1),"Travel "+f(tr,1),1)}</svg></div>`+
+ R("آفست واقعی T",f(T,1))+R("طول مرکزی قطعهٔ مایل (Travel)",f(tr,1))+R("پیشروی در امتداد خط اصلی",f(run,1))+R("تیک‌آف هر زانو ("+al+"°)",f(tk,1))+R("طول برش قطعهٔ مایل",f(tr-2*tk-2*v("oG"),1),"hot")+'<p class="note">برای آفست ساده V را صفر بگذارید. زانوها هم‌صفحه ببندید.</p>';
+}
+function pieceSvg(C,L,w,top,bot,n){
+ const fs=Math.max(4,C/48),W=C+20,K=[...Array(73).keys()],X=k=>f(C*k/72,2),th=k=>k*Math.PI/36;
+ const A=K.map(k=>X(k)+","+f(w(th(k)),2)),B=K.map(k=>X(k)+","+f(L-w(th(k)),2));
+ const ed=top?A.join(" "):`0,0 ${C},0`,eb=bot?[...B].reverse().join(" "):`${C},${L} 0,${L}`;
+ const hot='fill="var(--hot)" font-weight="700" text-anchor="middle"';let st="";
+ for(let k=0;k<=n;k++){const q=2*Math.PI*k/n,x=C*k/n,y0=top?w(q):0,y1=bot?L-w(q):L;
+  st+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="var(--ac)" stroke-width=".4"/><text x="${x}" y="${-fs*.5}" font-size="${fs*.85}" text-anchor="middle" fill="var(--mut)">${f(x,1)}</text>`+
+  `<text transform="translate(${f(x-fs*.35,2)} ${f((y0+y1)/2,2)}) rotate(-90)" font-size="${fs*.85}" text-anchor="middle" fill="var(--ac)" font-weight="700">${f(y1-y0,1)}</text>`;
+  if(top)st+=`<text x="${x}" y="${y0+fs*1.1}" font-size="${fs*.8}" ${hot}>${f(w(q),1)}</text>`;
+  if(bot)st+=`<text x="${x}" y="${y1-fs*.4}" font-size="${fs*.8}" ${hot}>${f(w(q),1)}</text>`}
+ const ln=(p)=>`<polyline points="${p}" fill="none" stroke="var(--hot)" stroke-width="1.2"/>`,sq=y=>`<line x1="0" y1="${y}" x2="${C}" y2="${y}" stroke="var(--ink)" stroke-width=".8"/>`;
+ return `<div class="sheet"><svg class="tpl" style="--w:${W}mm" viewBox="-10 ${-fs*2} ${W} ${L+fs*4}"><polygon points="${ed} ${eb}" fill="var(--acbg)"/>`+
+ (top?`<polygon points="0,0 ${C},0 ${[...A].reverse().join(" ")}" fill="var(--line)" opacity=".6"/>${ln(A.join(" "))}`:sq(0))+
+ (bot?`<polygon points="${B.join(" ")} ${C},${L} 0,${L}" fill="var(--line)" opacity=".6"/>${ln(B.join(" "))}`:sq(L))+
+ `<line x1="0" y1="0" x2="0" y2="${L}" stroke="var(--ink)" stroke-width=".8"/><line x1="${C}" y1="0" x2="${C}" y2="${L}" stroke="var(--ink)" stroke-width=".8"/>${st}</svg></div>`}
+function pieceOut(C,L,w,top,bot){const K=[...Array(73).keys()],A=K.map(k=>[C*k/72,w(k*Math.PI/36)]),B=K.map(k=>[C*k/72,L-w(k*Math.PI/36)]),t=top?A:[[0,0],[C,0]],b=bot?[...B].reverse():[[C,L],[0,L]];return t.concat(b).map(q=>[q[0],-q[1]])}
+function pieceTab(C,L,w,top,bot,n){let r="";for(let k=0;k<=n;k++){const q=2*Math.PI*k/n,a=top?w(q):0,b=bot?w(q):0;r+=`<tr><td>${k}</td><td>${f(C*k/n,1)}</td>${top?`<td>${f(a,1)}</td>`:""}${bot?`<td>${f(b,1)}</td>`:""}<td><b>${f(L-a-b,1)}</b></td></tr>`}
+ return `<div class="tw"><table><tr><th>#</th><th>فاصله روی محیط (mm)</th>${top?"<th>عمق برش سر اول</th>":""}${bot?"<th>عمق برش سر دوم</th>":""}<th>ارتفاع قطعه روی این خط</th></tr>${r}</table></div>`}
+function mitre(){
+ const d=v("mD"),r=d/2,Rin=v("mR"),mb=$("mRb").value,Rc=mb=="i"?Rin+r:mb=="o"?Rin-r:Rin,Np0=Math.max(2,Math.round(v("mN"))),Np=Math.min(12,Np0),N=Np-1,Th=v("mAg"),b=Th*D/(2*N),t=Math.tan(b),tl=v("mT"),g=v("mG"),tw=v("mW"),kgm=tw>0?.02466*tw*(d-tw):0,MSi=MS[+$("mS").value]||MS[11],o=$("mOut");
+ if(Rc<=r||b<=0||b>=Math.PI/2){o.innerHTML='<p class="warn">شعاع خط مرکز باید از شعاع لوله بزرگ‌تر و زاویهٔ هر درز کمتر از ۹۰ درجه باشد.</p>';return}
+ const C=Math.PI*d,w=q=>r*t*(1-Math.cos(q)),eC=tl+Rc*t,mC=2*Rc*t,V=[[0,0]];
+ for(let i=0;i<=N;i++){const l=i==0||i==N?eC:mC,p=2*i*b;V.push([V[i][0]+l*Math.cos(p),V[i][1]+l*Math.sin(p)])}
+ const J=i=>{const p=V[i];if(i==0||i==N+1){const h=(i?N:0)*2*b;return[[p[0]-r*Math.sin(h),p[1]+r*Math.cos(h)],[p[0]+r*Math.sin(h),p[1]-r*Math.cos(h)]]}
+  const h=(2*i-1)*b,c=r/Math.cos(b),x=-Math.sin(h)*c,y=Math.cos(h)*c;return[[p[0]+x,p[1]+y],[p[0]-x,p[1]-y]]};
+ let pg="",all=[];
+ for(let i=0;i<=N;i++){const a=J(i),c=J(i+1),q=[a[0],c[0],c[1],a[1]];all.push(...q);
+  const m=[(V[i][0]+V[i+1][0])/2,(V[i][1]+V[i+1][1])/2];
+  pg+=`<polygon points="${q.map(z=>f(z[0],1)+","+f(z[1],1)).join(" ")}" fill="${i%2?"var(--card)":"var(--acbg)"}" stroke="var(--ink)" stroke-width="${r*.05}"/><text x="${m[0]}" y="${m[1]+r*.28}" font-size="${r*.8}" text-anchor="middle" font-weight="800" fill="var(--hot)">${i+1}</text>`}
+ const x0=Math.min(...all.map(z=>z[0]))-r*.5,x1=Math.max(...all.map(z=>z[0]))+r*.5,y0=Math.min(...all.map(z=>z[1]))-r*.5,y1=Math.max(...all.map(z=>z[1]))+r*.5;
+ const eE=tl+(Rc+r)*t-g/2,eI=tl+(Rc-r)*t-g/2,mE=2*(Rc+r)*t-g,mI=2*(Rc-r)*t-g,A=tl+Rc*Math.tan(Th*D/2);
+ if(eI<=0||(N>1&&mI<=0)){o.innerHTML='<p class="warn">گپ یا مقادیر ورودی طوری است که طول قطعه صفر یا منفی می‌شود.</p>';return}
+ const spE=cylSpec(r,eE,null,w,null),vbE=cylVb(spE),spM=N>1?cylSpec(r,mE,w,w,null):null,vbM=spM?cylVb(spM):null;
+ const endB=pieceSvg(C,eE,w,false,true,16)+pieceTab(C,eE,w,false,true,16),midB=N>1?pieceSvg(C,mE,w,true,true,16)+pieceTab(C,mE,w,true,true,16):"";
+ OUT.mitre={polylines:[]};let sum="",pcs="",tot=0;
+ for(let i=0;i<Np;i++){const end=i==0||i==N,id="mp"+(i+1),sp=end?spE:spM,vb=end?vbE:vbM,cl=end?eC-g/2:mC-g,ex=end?eE:mE,inn=end?eI:mI,wt=cl*kgm/1000;tot+=wt;
+  anReg(id,u=>cylSvg(sp,u,vb));
+  OUT.mitre.polylines.push((end?pieceOut(C,eE,w,false,true):pieceOut(C,mE,w,true,true)).map(q=>[q[0]+i*(C+60),q[1]]));
+  sum+=`<tr><td>${i+1}</td><td>${end?"انتهایی":"میانی"}</td><td>${f(cl,1)}</td><td>${f(ex,1)}</td><td>${f(inn,1)}</td><td>${f(wt,1)}</td></tr>`;
+  pcs+=`<h2 style="margin-top:1rem;border-top:2px solid var(--ac);padding-top:.7rem">قطعهٔ ${i+1} از ${Np} (${end?"انتهایی":"میانی"})</h2>`+R("طول خط مرکز",f(cl,1))+R("طول صاف‌بری لوله = پشت خم",f(ex,1),"hot")+R("طول داخل خم",f(inn,1))+(kgm>0?R("وزن تقریبی قطعه",f(wt,1)+" kg"):"")+(end&&i==N?'<p class="note">این قطعه با قطعهٔ ۱ یکسان است و فقط در جهت مخالف نصب می‌شود.</p>':"")+
+   '<h3 style="margin:.6rem 0 .2rem;font-size:.95rem">شابلون قطعهٔ '+(i+1)+'</h3>'+(end?endB:midB)+'<h3 style="margin:.6rem 0 .2rem;font-size:.95rem">انیمیشن گسترده‌شدن قطعهٔ '+(i+1)+'</h3>'+anHtml(id,vb)}
+ const nn=MSi.n,ND=nn*25.4,rowsC=[1,1.5,2,3,4,5,6,8,10].map(k=>{const Rk=k*ND;if(Rk<=r+.001)return"";const Ak=tl+Rk*Math.tan(Th*D/2),ee=tl+(Rk+r)*t-g/2,mm_=2*(Rk+r)*t-g;return `<tr${Math.abs(Rk-Rc)<.6?' style="background:var(--acbg);font-weight:700"':""}><td>${k}D${k==1?" (SR)":k==1.5?" (LR)":""}</td><td>${f(Rk,1)}</td><td>${f(Ak,1)}</td><td>${f(ee,1)}</td><td>${N>1?f(mm_,1):"—"}</td></tr>`}).join("");
+ const cmpT='<h2 style="margin-top:.8rem">مقایسهٔ شعاع‌های استاندارد (سایز '+MSi.l+'″)</h2><div class="tw"><table><tr><th>شعاع</th><th>R (mm)</th><th>سر تا تقاطع محورها</th><th>انتهایی (پشت خم)</th><th>میانی (پشت خم)</th></tr>'+rowsC+'</table></div><p class="note">ردیف رنگی همان شعاع فعلی است. شعاع‌ها بر پایهٔ اندازهٔ اسمی لوله (NPS) حساب شده‌اند: SR = 1D و LR = 1.5D (ASME B16.9)، و ۳D و ۵D و بالاتر مطابق خم‌های ASME B16.49. برای فشار بالا، زانوی میتر را طبق ASME B31.3 بند 304.2.3 کنترل کنید.</p>';
+ const stdCard='<div class="card" style="padding:.6rem;margin:0 0 .6rem"><h2 style="margin-top:0">مشخصات استاندارد لوله و شعاع</h2>'+R("سایز اسمی",MSi.l+"″ (NPS)")+R("قطر خارجی OD",f(d,1)+" mm")+(tw>0?R("ضخامت / قطر داخلی",f(tw,2)+" / "+f(d-2*tw,1)+" mm")+R("وزن لولهٔ فولادی",f(kgm,2)+" kg/m"):"")+R("شعاع خم نسبت به D اسمی",f(Rc/ND,2)+"D = "+f(Rc,1)+" mm","hot")+R("زانوی آهنگری B16.9 برای مقایسه: ۹۰° بلند / ۹۰° کوتاه / ۴۵° بلند",f(1.5*ND,0)+" / "+f(ND,0)+" / "+f(.625*ND,0)+" mm")+'</div>';
+ o.innerHTML=stdCard+`<div class="sheet"><svg class="tpl" style="min-width:0;max-height:340px" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}">${pg}<polyline points="${V.map(z=>z.join(",")).join(" ")}" fill="none" stroke="var(--mut)" stroke-dasharray="${r*.2} ${r*.15}" stroke-width="${r*.05}"/></svg></div>`+
+ R("تعداد قطعه / درز",Np+" قطعه / "+N+" درز")+R("زاویهٔ برش هر درز (β)",f(b/D,2)+"°")+R("شعاع خط مرکز مورد استفاده",f(Rc,1))+R("فاصلهٔ سرِ لوله تا تقاطع محورهای دو سر",f(A,1),"hot")+R("طول کمان خط مرکز (مرجع)",f(Rc*Th*D,1))+
+ '<h2 style="margin-top:.8rem">جدول همهٔ قطعات</h2><div class="tw"><table><tr><th>#</th><th>نوع</th><th>خط مرکز</th><th>صاف‌بری (پشت خم)</th><th>داخل خم</th><th>وزن kg</th></tr>'+sum+'</table></div>'+(kgm>0?R("وزن کل زانوی میتر (تقریبی)",f(tot,1)+" kg","hot"):"")+cmpT+(Np0>12?'<p class="warn">حداکثر ۱۲ قطعه نمایش داده می‌شود.</p>':"")+pcs+
+ '<p class="note">روش کار: لوله را صاف و عمود به طول «صاف‌بری» ببرید. شابلون را دور لوله بپیچید و لبهٔ چپ آن (صفر) را روی پشت خم بگذارید. عدد قرمز عمق برش از لبهٔ صاف است. عدد آبی روی هر خط، ارتفاع باقی‌ماندهٔ قطعه روی همان خط است و برای کنترل بعد از برش به کار می‌آید. ناحیهٔ خاکستری ضایعات است. گپ درز از هر قطعه کسر شده است (نصف گپ از هر سمت درز). در قطعهٔ میانی هر دو سر را در یک صفحه ببرید.</p>';
+ for(let i=1;i<=Np;i++)anWireX("mp"+i);
+}
+const I3=[[1,0,0],[0,1,0],[0,0,1]],mm=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),mv=(A,v)=>A.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+const rotA=(k,a)=>{const x=k[0],y=k[1],z=k[2],c=Math.cos(a),s=Math.sin(a),t=1-c;return[[t*x*x+c,t*x*y-s*z,t*x*z+s*y],[t*x*y+s*z,t*y*y+c,t*y*z-s*x],[t*x*z-s*y,t*y*z+s*x,t*z*z+c]]};
+const crs=(u,w)=>[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],nrm3=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+function unfoldModel(R1,R2,c,L,N){
+ const PI=Math.PI,ang=k=>2*PI*k/N,Pb=k=>[R1*Math.cos(ang(k)),R1*Math.sin(ang(k)),0],Qt=k=>[c+R2*Math.cos(ang(k)),R2*Math.sin(ang(k)),L],ds=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+ const third=(A,B,dA,dB,op)=>{const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy),x=(dA*dA-dB*dB+d*d)/(2*d),h=Math.sqrt(Math.max(0,dA*dA-x*x)),ux=dx/d,uy=dy/d,px=A[0]+ux*x,py=A[1]+uy*x,c1=[px-uy*h,py+ux*h],c2=[px+uy*h,py-ux*h],sg=q=>dx*(q[1]-A[1])-dy*(q[0]-A[0]);return sg(c1)*sg(op)<0?c1:c2};
+ const g=k=>ds(Pb(k),Qt(k)),PP=[[0,0]],QQ=[[0,-g(0)]];
+ for(let k=0;k<N;k++){const p1=third(PP[k],QQ[k],ds(Pb(k),Pb(k+1)),ds(Qt(k),Pb(k+1)),k?QQ[k-1]:[-1,-1]);PP.push(p1);QQ.push(third(QQ[k],p1,ds(Qt(k),Qt(k+1)),ds(Pb(k+1),Qt(k+1)),PP[k]))}
+ return {PP,QQ,Pb,Qt,N,g}}
+function foldAt(m,th,u,sg){const N=m.N,F=[];let Rm=I3,tm=[0,0,0];
+ for(let i=0;i<N;i++){
+  if(i>0){const A=[m.PP[i][0],m.PP[i][1],0],a=nrm3([m.QQ[i][0]-m.PP[i][0],m.QQ[i][1]-m.PP[i][1],0]),Rp=rotA(a,sg*(1-u)*th[i]),RA=mv(Rp,A),Rd=mv(Rm,[A[0]-RA[0],A[1]-RA[1],A[2]-RA[2]]);tm=[tm[0]+Rd[0],tm[1]+Rd[1],tm[2]+Rd[2]];Rm=mm(Rm,Rp)}
+  F.push([m.PP[i],m.PP[i+1],m.QQ[i+1],m.QQ[i]].map(p=>{const w=mv(Rm,[p[0],p[1],0]);return[w[0]+tm[0],w[1]+tm[1],w[2]+tm[2]]}))}
+ return F}
+function anBuild(R1,R2,c,L,N,Fn){
+ const m=unfoldModel(R1,R2,c,L,N),nf=i=>{const a=m.Pb(i),b=m.Pb(i+1),q=m.Qt(i);return nrm3(crs([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[q[0]-a[0],q[1]-a[1],q[2]-a[2]]))},th=[0];
+ for(let i=1;i<N;i++){const a=nf(i-1),b=nf(i);th.push(Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))))}
+ const cl=sg=>{const F=foldAt(m,th,0,sg);return Math.hypot(...[0,1,2].map(i=>F[N-1][1][i]-F[0][0][i]))},e1=cl(1),e2=cl(-1),sg=e1<=e2?1:-1,err=Math.min(e1,e2);
+ const F0=foldAt(m,th,0,sg),mean=(j)=>[0,1,2].map(i=>F0.reduce((s,f)=>s+f[j][i],0)/N),Pc=mean(0),Qc=mean(3),nP=nrm3(crs([F0[N>>2][0][0]-F0[0][0][0],F0[N>>2][0][1]-F0[0][0][1],F0[N>>2][0][2]-F0[0][0][2]],[F0[N>>1][0][0]-F0[0][0][0],F0[N>>1][0][1]-F0[0][0][1],F0[N>>1][0][2]-F0[0][0][2]])),dq=nP[0]*(Qc[0]-Pc[0])+nP[1]*(Qc[1]-Pc[1])+nP[2]*(Qc[2]-Pc[2]),ax=dq<0?[-nP[0],-nP[1],-nP[2]]:nP,up=[0,-1,0],kk=crs(ax,up),kl=Math.hypot(...kk),psi=Math.atan2(kl,ax[0]*up[0]+ax[1]*up[1]+ax[2]*up[2]),kn=kl>1e-9?nrm3(kk):[0,0,1];
+ const raw=[];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ for(let j=0;j<=Fn;j++){const u=1-j/Fn,F=foldAt(m,th,u,sg),Rv=mm(rotA([1,0,0],(1-u)*AN_TILT),rotA(kn,(1-u)*psi)),V=F.map(f=>f.map(p=>mv(Rv,p))),cn=[0,1,2].map(i=>V.reduce((s,f)=>s+f.reduce((t,p)=>t+p[i],0),0)/(4*N));
+  const fs=V.map(f=>{const q=f.map(p=>[p[0]-cn[0],p[1]-cn[1],p[2]-cn[2]]);q.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});return q});raw.push(fs)}
+ const W=x1-x0,H=y1-y0,pd=Math.max(W,H)*.06,sw=Math.max(W,H)/450,fr=raw.map(fs=>{
+  const pl=fs.map(q=>{const n=nrm3(crs([q[1][0]-q[0][0],q[1][1]-q[0][1],q[1][2]-q[0][2]],[q[3][0]-q[0][0],q[3][1]-q[0][1],q[3][2]-q[0][2]])),z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;return{q,z,sh:.08+.5*(1-Math.abs(n[2]))}}).map((o,i)=>(o.i=i,o)).sort((a,b)=>a.z-b.z);
+  const P=q=>q.map(p=>f(p[0],2)+","+f(p[1],2)).join(" ");
+  const sm=(a,b)=>`<line x1="${f(a[0],2)}" y1="${f(a[1],2)}" x2="${f(b[0],2)}" y2="${f(b[1],2)}" stroke="var(--hot)" stroke-width="${f(sw*3,3)}" stroke-linecap="round"/>`;
+  return pl.map(o=>`<polygon points="${P(o.q)}" fill="var(--card)"/><polygon points="${P(o.q)}" fill="var(--ac)" fill-opacity="${f(o.sh,2)}" stroke="var(--ink)" stroke-width="${f(sw,3)}" stroke-linejoin="round"/>`+(o.i==0?sm(o.q[0],o.q[3]):"")+(o.i==N-1?sm(o.q[1],o.q[2]):"")).join("")});
+ return {fr,vb:[x0-pd,y0-pd,W+2*pd,H+2*pd],err}}
+const AN_TILT=.5,ANX={};
+function anReg(id,draw){const o=ANX[id]||(ANX[id]={u:0,p:0,dir:1,play:true,hold:.7});o.draw=draw;return o}
+function anHtml(id,vb){return `<div class="sheet"><svg class="tpl" style="min-width:0;aspect-ratio:${f(vb[2],2)}/${f(vb[3],2)}" viewBox="${vb.map(x=>f(x,2)).join(" ")}"><g id="g_${id}"></g></svg></div><div class="noprint" style="display:flex;gap:.6rem;align-items:center;margin:.5rem 0"><button id="b_${id}" style="font:600 .9rem Vazirmatn,Tahoma,sans-serif;padding:.4rem .8rem;border:1.5px solid var(--ac);background:var(--ac);color:var(--card);border-radius:6px;cursor:pointer"></button><input id="s_${id}" type="range" min="0" max="100" value="0" style="flex:1;padding:0" aria-label="درصد گسترده‌شدن"><b id="p_${id}" dir="ltr"></b></div><p class="note noprint">۰٪ = جمع‌شده (شکل واقعی لوله یا مخروط)، ۱۰۰٪ = شابلون گسترده. خط نارنجی = خط برش یا درز.</p>`}
+function anDrawX(id){const o=ANX[id],g=$("g_"+id);if(!o||!g)return;g.innerHTML=o.draw(o.u);$("s_"+id).value=Math.round(o.u*100);$("p_"+id).textContent=Math.round(o.u*100)+"٪";$("b_"+id).textContent=o.play?"⏸ توقف":"▶ پخش"}
+function anWireX(id){const o=ANX[id];if(!o||!$("b_"+id))return;$("b_"+id).onclick=()=>{o.play=!o.play;anDrawX(id)};$("s_"+id).oninput=e=>{o.play=false;o.u=o.p=+e.target.value/100;anDrawX(id)};anDrawX(id)}
+let anLast=0;
+function anLoop(ts){requestAnimationFrame(anLoop);const dt=anLast?Math.min(.05,(ts-anLast)/1000):0;anLast=ts;
+ for(const id in ANX){const o=ANX[id],g=$("g_"+id);if(!g||g.isConnected===false)continue;const pn=g.closest?g.closest(".pane"):null;if(pn&&!pn.classList.contains("on"))continue;if(g.getBoundingClientRect){const rc=g.getBoundingClientRect();if(rc.bottom<-60||rc.top>(window.innerHeight||800)+60)continue}
+  if(o.play){if(o.hold>0)o.hold-=dt;else{o.p+=o.dir*dt/3.4;if(o.p>=1){o.p=1;o.dir=-1;o.hold=1}else if(o.p<=0){o.p=0;o.dir=1;o.hold=1}o.u=o.p*o.p*(3-2*o.p)}}anDrawX(id)}}
+function cylSpec(r,L,top,bot,hole){return{r,C:2*Math.PI*r,L,top,bot,hole,Ns:48}}
+function cylFrame(S,u){
+ const r=S.r,C=S.C,L=S.L,k=(1-u)/r,ts=(1-u)*.5,ct=Math.cos(ts),st=Math.sin(ts),yc=L/2;
+ const mp=(s,y)=>{let X=s,Z=0;if(k>1e-9){X=Math.sin(k*s)/k;Z=-(1-Math.cos(k*s))/k+(1-u)*r}const Y=y-yc;return[X,Y*ct-Z*st,Y*st+Z*ct]};
+ const th=s=>(s+C/2)/r,tY=s=>S.top?S.top(th(s)):0,bY=s=>S.bot?L-S.bot(th(s)):L,zz=q=>q.reduce((s,p)=>s+p[2],0)/q.length,polys=[];
+ for(let i=0;i<S.Ns;i++){const a=-C/2+C*i/S.Ns,b=-C/2+C*(i+1)/S.Ns,sh=.1+.45*(1-Math.abs(Math.cos(k*(a+b)/2))),A=[mp(a,tY(a)),mp(b,tY(b)),mp(b,bY(b)),mp(a,bY(a))],e=[];
+  if(S.top)e.push([A[0],A[1]]);if(S.bot)e.push([A[3],A[2]]);
+  polys.push({q:A,kind:"k",z:zz(A),sh,e});
+  if(S.top){const q=[mp(a,0),mp(b,0),A[1],A[0]];polys.push({q,kind:"w",z:zz(q)})}
+  if(S.bot){const q=[A[3],A[2],mp(b,L),mp(a,L)];polys.push({q,kind:"w",z:zz(q)})}}
+ polys.sort((x,y)=>x.z-y.z);return{polys,hole:S.hole?S.hole.map(p=>mp(p[0],p[1])):null}}
+function cylVb(S){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const u of[0,.2,.4,.6,.8,1])cylFrame(S,u).polys.forEach(o=>o.q.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}));const pd=Math.max(x1-x0,y1-y0)*.06;return[x0-pd,y0-pd,x1-x0+2*pd,y1-y0+2*pd]}
+function cylSvg(S,u,vb){const sw=Math.max(vb[2],vb[3])/450,F=cylFrame(S,u),P=q=>q.map(p=>f(p[0],2)+","+f(p[1],2)).join(" "),ln=e=>`<line x1="${f(e[0][0],2)}" y1="${f(e[0][1],2)}" x2="${f(e[1][0],2)}" y2="${f(e[1][1],2)}" stroke="var(--hot)" stroke-width="${f(sw*2.5,3)}" stroke-linecap="round"/>`;
+ return F.polys.map(o=>o.kind=="w"?`<polygon points="${P(o.q)}" fill="var(--line)" fill-opacity=".55"/>`:`<polygon points="${P(o.q)}" fill="var(--card)"/><polygon points="${P(o.q)}" fill="var(--ac)" fill-opacity="${f(o.sh,2)}" stroke="var(--ink)" stroke-width="${f(sw*.6,3)}" stroke-linejoin="round"/>`+o.e.map(ln).join("")).join("")+(F.hole?`<polygon points="${P(F.hole)}" fill="var(--card)" stroke="var(--hot)" stroke-width="${f(sw*2.5,3)}" stroke-linejoin="round"/>`:"")}
+function redSvg(D1,D2,L,ec,kind){
+ const R1=D1/2,R2=D2/2,c=ec?R1-R2:0,s=Math.min(330/L,150/D1),x0=130,x1=x0+L*s,yc=130,y2=yc+c*s,a1=yc-R1*s,b1=yc+R1*s,a2=y2-R2*s,b2=y2+R2*s,F=x=>f(x,2);
+ const T=(x,y,t,col,rot)=>`<text x="${F(x)}" y="${F(y)}" font-size="14" font-weight="700" text-anchor="middle" fill="${col||"var(--ac)"}"${rot?` transform="rotate(${F(rot)} ${F(x)} ${F(y)})"`:""}>${t}</text>`;
+ const vd=(x,ya,yb,xe,t)=>`<g stroke="var(--ac)" stroke-width="1.5"><line x1="${F(x)}" y1="${F(ya)}" x2="${F(x)}" y2="${F(yb)}"/><line x1="${F(x-6)}" y1="${F(ya)}" x2="${F(x+6)}" y2="${F(ya)}"/><line x1="${F(x-6)}" y1="${F(yb)}" x2="${F(x+6)}" y2="${F(yb)}"/></g><g stroke="var(--mut)" stroke-width="1" stroke-dasharray="4"><line x1="${F(xe)}" y1="${F(ya)}" x2="${F(x)}" y2="${F(ya)}"/><line x1="${F(xe)}" y1="${F(yb)}" x2="${F(x)}" y2="${F(yb)}"/></g>`+T(x-8,(ya+yb)/2,t,0,-90);
+ const ang=Math.atan2(a2-a1,x1-x0)*180/Math.PI,g=Math.hypot(L,ec?D1-D2:R1-R2);
+ return `<svg class="tpl" style="min-width:0;aspect-ratio:640/270" viewBox="0 0 640 270"><polygon points="${x0},${F(a1)} ${F(x1)},${F(a2)} ${F(x1)},${F(b2)} ${x0},${F(b1)}" fill="var(--acbg)" stroke="var(--ink)" stroke-width="2"/>`+
+ `<ellipse cx="${x0}" cy="${yc}" rx="${F(R1*s*.25)}" ry="${F(R1*s)}" fill="none" stroke="var(--ink)" stroke-width="1.2"/><ellipse cx="${F(x1)}" cy="${F(y2)}" rx="${F(R2*s*.25)}" ry="${F(R2*s)}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`+
+ `<g stroke="var(--mut)" stroke-dasharray="8 4" stroke-width="1"><line x1="${x0-25}" y1="${yc}" x2="${F(x1+25)}" y2="${yc}"/>${ec?`<line x1="${F(x1-25)}" y1="${F(y2)}" x2="${F(x1+25)}" y2="${F(y2)}"/>`:""}</g>`+
+ vd(x0-45,a1,b1,x0,"D1 = "+f(D1,1))+vd(x1+45,a2,b2,x1,"D2 = "+f(D2,1))+(ec?vd(x1+95,yc,y2,x1+25,"e = "+f(c,1)):"")+
+ T((x0+x1)/2,(a1+a2)/2-10,"مولد "+f(g,1),"var(--hot)",ang)+(ec?T((x0+x1)/2,b1-8,"سمت صاف (درز) = "+f(L,1),"var(--mut)"):"")+
+ `<g stroke="var(--mut)" stroke-width="1" stroke-dasharray="4"><line x1="${x0}" y1="${F(b1)}" x2="${x0}" y2="${F(b1+42)}"/><line x1="${F(x1)}" y1="${F(b2)}" x2="${F(x1)}" y2="${F(b1+42)}"/></g>`+dm(x0,x1,b1+42,"H = "+f(L,1))+`</svg>`}
+function coneBody(ec,idp,pf,kind){
+ const t0=v(pf+"W"),mb=$(pf+"M").value,k0=mb=="m"?t0:mb=="i"?2*t0:0,D1=v(pf+"A")-k0,D2=v(pf+"B")-k0,L=v(pf+"L"),N=+$(pf+"N").value;
+ const R1=D1/2,R2=D2/2,c=ec?R1-R2:0,PI=Math.PI,F2=x=>f(x,2),SH=!!($("rLn")&&$("rLn").checked);
+ const tx=(x,y,s,fs,col,extra)=>`<text x="${F2(x)}" y="${F2(y)}" font-size="${F2(fs)}" text-anchor="middle" fill="${col||"var(--ink)"}" ${extra||""}>${s}</text>`;
+ let svg="",PT=[],QT=[],G=[],ext="";
+ if(!ec){
+  const sl=Math.hypot(L,R1-R2),r1=sl*D1/(D1-D2),r2=sl*D2/(D1-D2),ph=PI*D1/r1,P=(q,t)=>[q*Math.sin(t),q*Math.cos(t)],lg=ph>PI?1:0,a=-ph/2,z=ph/2;
+  const bp=[];for(let k=0;k<=40;k++){const t=a+ph*k/40;bp.push(P(r1,t),P(r2,t))}
+  const X=bp.map(q=>q[0]),Y=bp.map(q=>q[1]),Wb=Math.max(...X)-Math.min(...X),Hb=Math.max(...Y)-Math.min(...Y),fs=Math.max(3.5,Math.max(Wb,Hb)/45);
+  const ch1=2*r1*Math.sin(ph/2),ch2=2*r2*Math.sin(ph/2),yb=Math.max(...Y)+fs*4,ys=Math.min(...Y)-fs*4,sw=fs*.08;
+  let ln="",lb="";const B=t=>P(r1,t).map(F2).join(","),S=t=>P(r2,t).map(F2).join(",");
+  for(let k=0;k<=N;k++){const t=a+ph*k/N,p=P(r1,t),q=P(r2,t),pl=P(r1+fs*1.3,t),ql=P(r2-fs*1.1,t);
+   ln+=(SH?`<line x1="${F2(q[0])}" y1="${F2(q[1])}" x2="${F2(p[0])}" y2="${F2(p[1])}" stroke="var(--ac)" stroke-width="${sw}"/>`:"")+`<line x1="${F2(p[0])}" y1="${F2(p[1])}" x2="${F2(P(r1+fs*.8,t)[0])}" y2="${F2(P(r1+fs*.8,t)[1])}" stroke="var(--ink)" stroke-width="${F2(fs*.1)}"/>`+(r2>0?`<line x1="${F2(q[0])}" y1="${F2(q[1])}" x2="${F2(P(r2-fs*.8,t)[0])}" y2="${F2(P(r2-fs*.8,t)[1])}" stroke="var(--ink)" stroke-width="${F2(fs*.1)}"/>`:"");
+   lb+=tx(pl[0],pl[1],f(k*PI*D1/N,1),fs*.75,"var(--mut)")+(k%(N>12?2:1)||r2<=0?"":tx(ql[0],ql[1],f(k*PI*D2/N,1),fs*.75,"var(--mut)"));
+   PT.push([p[0]-P(r1,a)[0],-(p[1]-P(r1,a)[1])]);QT.push([q[0]-P(r1,a)[0],-(q[1]-P(r1,a)[1])]);G.push(sl)}
+  const hd=(xa,xb,y,y0,s,above)=>`<g stroke="var(--ac)" stroke-width="${sw}"><line x1="${F2(xa)}" y1="${F2(y0)}" x2="${F2(xa)}" y2="${F2(y)}" stroke-dasharray="${fs*.4} ${fs*.3}"/><line x1="${F2(xb)}" y1="${F2(y0)}" x2="${F2(xb)}" y2="${F2(y)}" stroke-dasharray="${fs*.4} ${fs*.3}"/><line x1="${F2(xa)}" y1="${F2(y)}" x2="${F2(xb)}" y2="${F2(y)}" stroke-width="${sw*2}"/></g>`+tx((xa+xb)/2,y+(above?-fs*.6:fs*1.5),s,fs,"var(--ac)",'font-weight="700"');
+  const xh=Math.max(Wb/2,ch1/2)+fs*12;const o0=P(r1,a),A1=[],B1=[];for(let k=0;k<=72;k++){const t=a+ph*k/72,p=P(r1,t),q=P(r2,t);A1.push([p[0]-o0[0],-(p[1]-o0[1])]);B1.push([q[0]-o0[0],-(q[1]-o0[1])])}OUT[idp]={polylines:[A1.concat(B1.reverse())]};
+  const rb=r1+fs*3.4,rs=r2-fs*2.8,AP=rr=>`M${P(rr,a).map(F2).join(",")}A${F2(rr)} ${F2(rr)} 0 ${lg} 0 ${P(rr,z).map(F2).join(",")}`,tp=(id,t)=>`<text font-size="${F2(fs)}" fill="var(--ac)" font-weight="700" text-anchor="middle"><textPath href="#${id}" xlink:href="#${id}" startOffset="50%">${t}</textPath></text>`;
+  const arcL=`<defs><path id="ab_${idp}" d="${AP(rb)}"/>${r2>fs*5?`<path id="as_${idp}" d="${AP(rs)}"/>`:""}</defs>`+tp("ab_"+idp,"کمان بزرگ = "+f(PI*D1,1))+(r2>fs*5?tp("as_"+idp,"کمان کوچک = "+f(PI*D2,1)):"");
+  svg=`<svg class="tpl" style="--w:${F2(2*xh)}mm;min-width:0;aspect-ratio:${F2(2*xh)}/${F2(yb-ys+fs*10)}" viewBox="${F2(-xh)} ${F2(ys-fs*5)} ${F2(2*xh)} ${F2(yb-ys+fs*10)}"><path d="M${B(a)}A${F2(r1)} ${F2(r1)} 0 ${lg} 0 ${B(z)}L${S(z)}A${F2(r2)} ${F2(r2)} 0 ${lg} 1 ${S(a)}Z" fill="var(--acbg)" stroke="var(--hot)" stroke-width="${fs*.14}"/>${ln}${lb}${arcL}`+
+   hd(-ch1/2,ch1/2,yb,P(r1,a)[1],"وتر بزرگ "+f(ch1,1)+" | کمان "+f(PI*D1,1))+(r2>0?hd(-ch2/2,ch2/2,ys,P(r2,a)[1],"وتر کوچک "+f(ch2,1)+" | کمان "+f(PI*D2,1),1):"")+
+   `<line x1="0" y1="${F2(r2)}" x2="0" y2="${F2(r1)}" stroke="var(--hot)" stroke-dasharray="${fs*.5} ${fs*.3}" stroke-width="${sw*1.5}"/>`+tx(0,(r1+r2)/2,"مولد "+f(sl,1)+" | φ = "+f(ph*180/PI,2)+"°",fs,"var(--hot)",'font-weight="700"')+(()=>{const pa=P(r2,a),pb=P(r1,a);let an=Math.atan2(pb[1]-pa[1],pb[0]-pa[0])*180/PI;if(an>90)an-=180;if(an<-90)an+=180;const mx=(pa[0]+pb[0])/2-Math.cos(a)*fs*1.6,my=(pa[1]+pb[1])/2+Math.sin(a)*fs*1.6;return `<text transform="translate(${F2(mx)} ${F2(my)}) rotate(${F2(an)})" font-size="${F2(fs)}" text-anchor="middle" fill="var(--hot)" font-weight="700">R2 = ${f(r2,1)} ← → R1 = ${f(r1,1)}</text>`})()+`</svg>`;
+  const ar=.5*ph*(r1*r1-r2*r2);ext=R("ابعاد ورق خام (مستطیل محیط شکل)",f(Wb,1)+" × "+f(Hb,1),"hot")+R("مساحت گسترده",f(ar/100,1)+" cm²")+(t0>0?R("وزن تقریبی ورق فولادی",f(ar*t0*7.85e-6,2)+" kg"):"")+R("شعاع کمان بزرگ R1",f(r1,2),"hot")+R("شعاع کمان کوچک R2",f(r2,2),"hot")+R("زاویهٔ مرکزی φ",f(ph*180/PI,2)+"°")+R("طول مولد (مایل)",f(sl,2))+R("وتر کل کمان بزرگ",f(ch1,1))+R("وتر کل کمان کوچک",f(ch2,1))+R("وتر هر تقسیم (بزرگ)",f(2*r1*Math.sin(ph/(2*N)),2))+R("وتر هر تقسیم (کوچک)",f(2*r2*Math.sin(ph/(2*N)),2))+'<p class="note">گسترده یک تکه است و فقط یک درز دارد. مرکز هر دو کمان یکی است و روی خط مرکز، به‌اندازهٔ R2 بالای کمان کوچک قرار دارد. اعداد کنار کمان‌ها فاصلهٔ کمانی هر ایستگاه از درز (mm) است. اگر خطوط تقسیم را می‌خواهید، گزینهٔ «خطوط تقسیم و مولدها» را بزنید.</p>';
+ }else{
+  const ang=k=>2*PI*k/N,Pb=k=>[R1*Math.cos(ang(k)),R1*Math.sin(ang(k)),0],Qt=k=>[c+R2*Math.cos(ang(k)),R2*Math.sin(ang(k)),L],ds=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+  const third=(A,B,dA,dB,op)=>{const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy),x=(dA*dA-dB*dB+d*d)/(2*d),h=Math.sqrt(Math.max(0,dA*dA-x*x)),ux=dx/d,uy=dy/d,px=A[0]+ux*x,py=A[1]+uy*x,c1=[px-uy*h,py+ux*h],c2=[px+uy*h,py-ux*h],sg=q=>dx*(q[1]-A[1])-dy*(q[0]-A[0]);return sg(c1)*sg(op)<0?c1:c2};
+  const g=k=>ds(Pb(k),Qt(k)),PP=[[0,0]],QQ=[[0,-g(0)]];
+  for(let k=0;k<N;k++){const p1=third(PP[k],QQ[k],ds(Pb(k),Pb(k+1)),ds(Qt(k),Pb(k+1)),k?QQ[k-1]:[-1,-1]);PP.push(p1);QQ.push(third(QQ[k],p1,ds(Qt(k),Qt(k+1)),ds(Pb(k+1),Qt(k+1)),PP[k]))}
+  const A=PP.concat(QQ),X=A.map(q=>q[0]),Y=A.map(q=>q[1]),mx=Math.min(...X),Mx=Math.max(...X),my=Math.min(...Y),My=Math.max(...Y),Wb=Mx-mx,Hb=My-my,fs=Math.max(3.5,Math.max(Wb,Hb)/60);
+  const pl=PP.map(q=>q.map(F2).join(",")),ql=[...QQ].reverse().map(q=>q.map(F2).join(","));let ln="";
+  const tk1=fs*.9,tick=(a,b,c2,d2)=>`<line x1="${F2(a)}" y1="${F2(b)}" x2="${F2(c2)}" y2="${F2(d2)}" stroke="var(--ink)" stroke-width="${F2(fs*.1)}"/>`;
+  for(let k=0;k<=N;k++){const p=PP[k],q=QQ[k],dx=p[0]-q[0],dy=p[1]-q[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;let an=Math.atan2(dy,dx)*180/PI;if(an>90)an-=180;if(an<-90)an+=180;
+   const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,gl=SH||k==0||k==N/2;
+   if(SH||k==N/2)ln+=`<line x1="${F2(q[0])}" y1="${F2(q[1])}" x2="${F2(p[0])}" y2="${F2(p[1])}" stroke="var(--ac)" stroke-width="${F2(fs*.07)}"${SH?"":` stroke-dasharray="${F2(fs*.6)} ${F2(fs*.4)}"`}/>`;
+   if(SH&&k<N)ln+=`<line x1="${F2(q[0])}" y1="${F2(q[1])}" x2="${F2(PP[k+1][0])}" y2="${F2(PP[k+1][1])}" stroke="var(--mut)" stroke-width="${F2(fs*.05)}" stroke-dasharray="${F2(fs*.4)} ${F2(fs*.3)}"/>`;
+   ln+=tick(p[0],p[1],p[0]+ux*tk1,p[1]+uy*tk1)+tick(q[0],q[1],q[0]-ux*tk1,q[1]-uy*tk1);
+   if(gl)ln+=`<text transform="translate(${F2(mxp)} ${F2(myp)}) rotate(${F2(an)})" font-size="${F2(fs*.8)}" text-anchor="middle" fill="var(--hot)" font-weight="700" dy="${F2(-fs*.3)}">${f(g(k),1)}</text>`;
+   ln+=tx(p[0]+ux*fs*1.9,p[1]+uy*fs*1.9+fs*.3,k,fs*.8,"var(--mut)")+(k%(N>12?2:1)?"":tx(p[0]+ux*fs*3.9,p[1]+uy*fs*3.9+fs*.3,f(k*PI*D1/N,1),fs*.65,"var(--mut)")+(R2>0?tx(q[0]-ux*fs*2.4,q[1]-uy*fs*2.4+fs*.3,f(k*PI*D2/N,1),fs*.65,"var(--mut)"):""));
+   PT.push([p[0],-p[1]]);QT.push([q[0],-q[1]]);G.push(g(k))}
+  const dpt=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),chP=dpt(PP[0],PP[N]),chQ=dpt(QQ[0],QQ[N]),h2=N>>1;
+  const txr=(m,an,t,col)=>`<text transform="translate(${F2(m[0])} ${F2(m[1])}) rotate(${F2(an)})" font-size="${F2(fs)}" text-anchor="middle" fill="${col}" font-weight="700">${t}</text>`;
+  const fl=an=>{an=an%360;if(an>90)an-=180;if(an<-90)an+=180;return an};
+  const chl=(a,b,t)=>`<line x1="${F2(a[0])}" y1="${F2(a[1])}" x2="${F2(b[0])}" y2="${F2(b[1])}" stroke="var(--ac)" stroke-width="${F2(fs*.1)}" stroke-dasharray="${F2(fs*.8)} ${F2(fs*.5)}"/>`+txr([(a[0]+b[0])/2-Math.sin(Math.atan2(b[1]-a[1],b[0]-a[0]))*fs*.7*(-1),(a[1]+b[1])/2-Math.cos(Math.atan2(b[1]-a[1],b[0]-a[0]))*fs*.7],fl(Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI),t,"var(--ac)");
+  const hp0=PP[h2],hq0=QQ[h2],hl=dpt(hp0,hq0)||1,hx=(hp0[0]-hq0[0])/hl,hy=(hp0[1]-hq0[1])/hl,tg=(a,b)=>fl(Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI);
+  const arcs=txr([hp0[0]+hx*fs*6.4,hp0[1]+hy*fs*6.4],tg(PP[h2-1],PP[h2+1]),"کمان بزرگ = "+f(PI*D1,1),"var(--ac)")+(R2>0?txr([hq0[0]-hx*fs*4.6,hq0[1]-hy*fs*4.6],tg(QQ[h2-1],QQ[h2+1]),"کمان کوچک = "+f(PI*D2,1),"var(--ac)"):""),chs=chl(PP[0],PP[N],"وتر بزرگ "+f(chP,1))+(R2>0?chl(QQ[0],QQ[N],"وتر کوچک "+f(chQ,1)):"");
+  OUT[idp]={polylines:[PP.map(q=>[q[0],-q[1]]).concat([...QQ].reverse().map(q=>[q[0],-q[1]]))]};const sw=fs*.08,yh=My+fs*5,xv=mx-fs*7,tk=fs*.6,ex=`stroke="var(--mut)" stroke-width="${sw}" stroke-dasharray="${fs*.4} ${fs*.3}"`,dl=`stroke="var(--ac)" stroke-width="${sw*2}"`;
+  const dims=`<g ${ex}><line x1="${F2(mx)}" y1="${F2(My)}" x2="${F2(mx)}" y2="${F2(yh)}"/><line x1="${F2(Mx)}" y1="${F2(My)}" x2="${F2(Mx)}" y2="${F2(yh)}"/><line x1="${F2(mx)}" y1="${F2(my)}" x2="${F2(xv)}" y2="${F2(my)}"/><line x1="${F2(mx)}" y1="${F2(My)}" x2="${F2(xv)}" y2="${F2(My)}"/></g><g ${dl}><line x1="${F2(mx)}" y1="${F2(yh)}" x2="${F2(Mx)}" y2="${F2(yh)}"/><line x1="${F2(mx)}" y1="${F2(yh-tk)}" x2="${F2(mx)}" y2="${F2(yh+tk)}"/><line x1="${F2(Mx)}" y1="${F2(yh-tk)}" x2="${F2(Mx)}" y2="${F2(yh+tk)}"/><line x1="${F2(xv)}" y1="${F2(my)}" x2="${F2(xv)}" y2="${F2(My)}"/><line x1="${F2(xv-tk)}" y1="${F2(my)}" x2="${F2(xv+tk)}" y2="${F2(my)}"/><line x1="${F2(xv-tk)}" y1="${F2(My)}" x2="${F2(xv+tk)}" y2="${F2(My)}"/></g>`+tx((mx+Mx)/2,yh+fs*1.6,"عرض کل = "+f(Wb,1),fs,"var(--ac)",'font-weight="700"')+`<text transform="translate(${F2(xv-fs*.6)} ${F2((my+My)/2)}) rotate(-90)" font-size="${F2(fs)}" text-anchor="middle" fill="var(--ac)" font-weight="700">ارتفاع کل = ${f(Hb,1)}</text>`;
+  svg=`<svg class="tpl" style="--w:${F2(Wb+fs*26)}mm;min-width:0;aspect-ratio:${F2(Wb+fs*26)}/${F2(Hb+fs*22)}" viewBox="${F2(mx-fs*10)} ${F2(my-fs*9)} ${F2(Wb+fs*26)} ${F2(Hb+fs*22)}"><polygon points="${pl.join(" ")} ${ql.join(" ")}" fill="var(--acbg)" stroke="var(--hot)" stroke-width="${fs*.14}"/>${ln}${chs}${arcs}${dims}</svg>`;
+  const ar=frusArea(R1,R2,c,L);ext=R("ابعاد ورق خام (مستطیل محیط شکل)",f(Wb,1)+" × "+f(Hb,1),"hot")+R("مساحت گسترده",f(ar/100,1)+" cm²")+(t0>0?R("وزن تقریبی ورق فولادی",f(ar*t0*7.85e-6,2)+" kg"):"")+R("طول مولد کوتاه (سمت صاف = درز)",f(L,2))+R("طول مولد بلند (سمت مقابل)",f(Math.hypot(L,D1-D2),2),"hot")+R("عرض کل گسترده",f(Wb,1))+R("ارتفاع کل گسترده",f(Hb,1))+R("کمان هر تقسیم (بزرگ / کوچک)",f(PI*D1/N,2)+" / "+f(PI*D2/N,2))+'<p class="note">گسترده یک تکه است و فقط یک درز دارد. آن را روی سمت صاف (ایستگاه ۰) بگذارید. خط تیره = وتر، عدد قرمز = طول مولد (درز و بلندترین)، عدد روی لبه‌ها = شمارهٔ ایستگاه و فاصلهٔ کمانی از درز (mm). گسترده با مثلث‌بندی دقیق ساخته شده است. اگر خطوط تقسیم را می‌خواهید، گزینهٔ «خطوط تقسیم و مولدها» را بزنید.</p>';
+ }
+ const rows=PT.map((p,k)=>`<tr><td>${k}</td><td>${f(k*PI*D1/N,1)}</td><td>${f(k*PI*D2/N,1)}</td><td>${f(G[k],1)}</td><td>${f(p[0],1)}، ${f(p[1],1)}</td><td>${f(QT[k][0],1)}، ${f(QT[k][1],1)}</td></tr>`).join("");
+ const R2a=Math.max(R2,R1*.004),AM=anBuild(R1,R2a,ec?R1-R2a:0,L,Math.max(N,24),60);anReg(idp,u=>AM.fr[Math.round((1-u)*(AM.fr.length-1))]);
+ return R("قطر بزرگ / کوچک (مبنای گسترده)",f(D1,2)+" / "+f(D2,2))+R("طول محوری H",f(L,1))+R("ارتفاع تا رأس مجازی (از قاعده)",f(L*D1/(D1-D2),1))+(ec?"":R("نیم‌زاویهٔ رأس",f(Math.atan((D1-D2)/(2*L))*180/PI,2)+"°"))+'<h2 style="margin-top:.6rem">شماتیک '+(kind=="red"?"ریدیوسر":"مخروط")+'</h2><div class="sheet">'+redSvg(D1,D2,L,ec,kind)+'</div><h2 style="margin-top:.8rem">انیمیشن گسترده‌شدن و جمع‌شدن</h2>'+anHtml(idp,AM.vb)+'<h2 style="margin-top:.8rem">گسترده (۱:۱)</h2><div class="sheet">'+svg+'</div>'+ext+
+ `<h2 style="margin-top:.8rem">جدول مختصات نقاط (mm)</h2><div class="tw"><table><tr><th>#</th><th>کمان بزرگ از درز</th><th>کمان کوچک از درز</th><th>طول مولد</th><th>نقطهٔ بزرگ (x، y)</th><th>نقطهٔ کوچک (x، y)</th></tr>${rows}</table></div><p class="note">مبدأ مختصات = ابتدای لبهٔ بزرگ در درز، x به راست و y به بالا. برای ترسیم روی ورق، نقاط را از این مبدأ پیاده و به هم وصل کنید.</p>`;
+}
+function frusArea(R1,R2,c,L){const n=720,P=k=>[R1*Math.cos(2*Math.PI*k/n),R1*Math.sin(2*Math.PI*k/n),0],Q=k=>[c+R2*Math.cos(2*Math.PI*k/n),R2*Math.sin(2*Math.PI*k/n),L];let a=0;
+ for(let i=0;i<n;i++){const p0=P(i),p1=P(i+1),q0=Q(i),q1=Q(i+1),d1=[p1[0]-q0[0],p1[1]-q0[1],p1[2]-q0[2]],d2=[q1[0]-p0[0],q1[1]-p0[1],q1[2]-p0[2]];a+=.5*Math.hypot(d1[1]*d2[2]-d1[2]*d2[1],d1[2]*d2[0]-d1[0]*d2[2],d1[0]*d2[1]-d1[1]*d2[0])}return a}
+function coneTab(pf,kind){
+ const t0=v(pf+"W"),mb=$(pf+"M").value,k0=mb=="m"?t0:mb=="i"?2*t0:0,D1=v(pf+"A")-k0,D2=v(pf+"B")-k0,L=v(pf+"L"),o=$(pf+"Out"),isR=kind=="red",ic=isR?"rd":"co";
+ if(D2<0||D1<=D2||L<=0){o.innerHTML='<p class="warn">قطر بزرگ باید از قطر کوچک بزرگ‌تر باشد و قطر کوچک نباید منفی شود (۰ = مخروط کامل).</p>';return}
+ const nm=isR?[D2>0?"ریدیوسر هم‌مرکز (Concentric)":"مخروط کامل هم‌مرکز","ریدیوسر غیرهم‌مرکز (Eccentric)"+(D2>0?"":" / مخروط کامل مایل")]:[D2>0?"مخروط ناقص هم‌مرکز":"مخروط کامل (هم‌مرکز)",D2>0?"مخروط ناقص غیرهم‌مرکز":"مخروط کامل مایل (غیرهم‌مرکز)"];
+ o.innerHTML='<h2 style="margin-top:.2rem">۱. '+nm[0]+'</h2>'+coneBody(false,ic+"c",pf,kind)+'<h2 style="margin-top:1.4rem;border-top:2px solid var(--ac);padding-top:.8rem">۲. '+nm[1]+'</h2>'+coneBody(true,ic+"e",pf,kind);
+ anWireX(ic+"c");anWireX(ic+"e");
+ const a=OUT[ic+"c"].polylines[0],mx=Math.max(...a.map(q=>q[0]));OUT[isR?"reducer":"cone"]={polylines:[a,OUT[ic+"e"].polylines[0].map(q=>[q[0]+mx+60,q[1]])]};
+}
+function red(){coneTab("r","red")}
+const FLZ=["1/2","3/4","1","1¼","1½","2","2½","3","3½","4","5","6","8","10","12","14","16","18","20","24"];
+const FL={"150":[[88.9,60.3,4,15.9],[98.4,69.9,4,15.9],[107.9,79.4,4,15.9],[117.5,88.9,4,15.9],[127,98.4,4,15.9],[152.4,120.7,4,19.1],[177.8,139.7,4,19.1],[190.5,152.4,4,19.1],[215.9,177.8,8,19.1],[228.6,190.5,8,19.1],[254,215.9,8,22.2],[279.4,241.3,8,22.2],[342.9,298.5,8,22.2],[406.4,361.9,12,25.4],[482.6,431.8,12,25.4],[533.4,476.3,12,28.6],[596.9,539.8,16,28.6],[635,577.9,16,31.8],[698.5,635,20,31.8],[812.8,749.3,20,34.9]],
+"300":[[95.3,66.7,4,15.9],[117.5,82.6,4,19.1],[123.8,88.9,4,19.1],[133.4,98.4,4,19.1],[155.6,114.3,4,22.2],[165.1,127,8,19.1],[190.5,149.2,8,22.2],[209.6,168.3,8,22.2],[228.6,184.2,8,22.2],[254,200,8,22.2],[279.4,235,8,22.2],[317.5,269.9,12,22.2],[381,330.2,12,25.4],[444.5,387.4,16,28.6],[520.7,450.8,16,31.8],[584.2,514.4,20,31.8],[647.7,571.5,20,34.9],[711.2,628.6,24,34.9],[774.7,685.8,24,34.9],[914.4,812.8,24,41.3]]};
+const dms=a=>{const T=Math.round(Math.abs(a)*36000),d=Math.floor(T/36000),r=T-d*36000,m=Math.floor(r/600),s=(r-m*600)/10;return d+"° "+m+"′ "+s.toFixed(1)+"″"},fx=(x,d)=>isFinite(x)?x.toFixed(d):"—";
+$("pcZ").innerHTML=FLZ.map((z,i)=>`<option value="${i}">${z}″</option>`).join("");$("pcZ").value=9;
+function pcApply(){const c=$("pcC").value;if(c=="x")return;const a=FL[c][+$("pcZ").value];$("pcO").value=a[0];$("pcP").value=a[1];$("pcN").value=a[2];$("pcH").value=a[3];$("pcS").value="s"}
+$("pcC").onchange=()=>{pcApply();run()};$("pcZ").onchange=()=>{if($("pcC").value=="x")$("pcC").value="150";pcApply();run()};
+["pcP","pcN","pcH","pcO"].forEach(id=>$(id).addEventListener("input",()=>{$("pcC").value="x"}));
+pcApply();
+const LTP=[["x","بدون (زاویه را خودم می‌نویسم)",0],["1/10","۱:۱۰ (1:10)",1/10],["1/20","۱:۲۰ (1:20)",1/20],["1/30","۱:۳۰ (1:30)",1/30],["1/50","۱:۵۰ (پین مخروطی)",1/50],["7/24","۷:۲۴ (ISO و BT و CAT)",7/24],["npt","NPT ۱:۱۶ (روی قطر)",1/16],["mt0","Morse MT0 — 1:19.212",1/19.212],["mt1","Morse MT1 — 1:20.047",1/20.047],["mt2","Morse MT2 — 1:20.020",1/20.02],["mt3","Morse MT3 — 1:19.922",1/19.922],["mt4","Morse MT4 — 1:19.254",1/19.254],["mt5","Morse MT5 — 1:19.002",1/19.002],["mt6","Morse MT6 — 1:19.180",1/19.18],["mt7","Morse MT7 — 1:19.231",1/19.231]];
+$("ltP").innerHTML=LTP.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join("");
+function pcd(){
+ const P=v("pcP"),n=Math.round(v("pcN")),H=v("pcH"),O=v("pcO"),md=$("pcS").value,o=$("pcOut");
+ if(!(P>0)||!(n>=2)){o.innerHTML='<div class="card warn">PCD باید بزرگ‌تر از صفر و تعداد سوراخ حداقل ۲ باشد.</div>';return}
+ const Rr=P/2,st=360/n,th0=md=="s"?90-180/n:md=="t"?90:v("pcA"),ch=k=>P*Math.sin(k*Math.PI/n),pt=i=>{const a=(th0+st*i)*Math.PI/180;return[Rr*Math.cos(a),Rr*Math.sin(a)]};
+ const hs=[...Array(n).keys()].map(pt);let dev=0;for(let i=0;i<n;i++){const a=hs[i],b=hs[(i+1)%n];dev=Math.max(dev,Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-ch(1)))}
+ const ext=Math.max(O>0?O/2:0,Rr+H/2)*1.04,fs=ext/17,m=ext+fs*6,F=x=>f(x,2),ov=H>0&&ch(1)<=H;
+ const tx=(x,y,s,sz,col,ex)=>`<text x="${F(x)}" y="${F(y)}" font-size="${F(sz)}" text-anchor="middle" fill="${col||"var(--ink)"}" ${ex||""}>${s}</text>`;
+ const yd=ext+fs*3.5,sw=fs*.1;let g="";
+ if(O>0)g+=`<circle r="${F(O/2)}" fill="var(--acbg)" stroke="var(--ink)" stroke-width="${F(sw*1.5)}"/>`;
+ g+=`<g stroke="var(--mut)" stroke-width="${F(sw)}" stroke-dasharray="${F(fs)} ${F(fs*.5)}"><line x1="${F(-ext)}" y1="0" x2="${F(ext)}" y2="0"/><line x1="0" y1="${F(-ext)}" x2="0" y2="${F(ext)}"/></g><circle r="${F(Rr)}" fill="none" stroke="var(--hot)" stroke-width="${F(sw*1.5)}" stroke-dasharray="${F(fs*1.4)} ${F(fs*.7)}"/>`;
+ hs.forEach((p,i)=>{g+=`<circle cx="${F(p[0])}" cy="${F(-p[1])}" r="${F(H/2)}" fill="var(--card)" stroke="var(--ink)" stroke-width="${F(sw*1.3)}"/>`+tx(p[0]*(1-(H/2+fs*1.5)/Rr),-p[1]*(1-(H/2+fs*1.5)/Rr)+fs*.35,i+1,fs*1.1,"var(--hot)",'font-weight="800"')});
+ const a0=hs[0],a1=hs[1%n],ra=Rr*.42,ang0=th0*Math.PI/180,ang1=(th0+st)*Math.PI/180,pa=[ra*Math.cos(ang0),-ra*Math.sin(ang0)],pb=[ra*Math.cos(ang1),-ra*Math.sin(ang1)],am=(ang0+ang1)/2;
+ g+=`<g stroke="var(--ac)" stroke-width="${F(sw)}"><line x1="0" y1="0" x2="${F(a0[0])}" y2="${F(-a0[1])}"/><line x1="0" y1="0" x2="${F(a1[0])}" y2="${F(-a1[1])}"/><line x1="${F(a0[0])}" y1="${F(-a0[1])}" x2="${F(a1[0])}" y2="${F(-a1[1])}" stroke-width="${F(sw*2.2)}"/></g><path d="M${F(pa[0])},${F(pa[1])}A${F(ra)} ${F(ra)} 0 ${n==2?1:0} 0 ${F(pb[0])},${F(pb[1])}" fill="none" stroke="var(--ac)" stroke-width="${F(sw*1.6)}"/>`+
+  tx((ra+fs*2.6)*Math.cos(am),-(ra+fs*2.6)*Math.sin(am)+fs*.3,f(st,3)+"°",fs*1.1,"var(--ac)",'font-weight="700"')+
+  tx((a0[0]+a1[0])/2*(1+fs*3.2/Rr/Math.cos(Math.PI/n)),-(a0[1]+a1[1])/2*(1+fs*3.2/Rr/Math.cos(Math.PI/n))+fs*.3,"وتر = "+fx(ch(1),3),fs*1.15,"var(--ac)",'font-weight="800"');
+ g+=`<g stroke="var(--mut)" stroke-width="${F(sw)}" stroke-dasharray="${F(fs*.5)} ${F(fs*.4)}"><line x1="${F(-Rr)}" y1="0" x2="${F(-Rr)}" y2="${F(yd)}"/><line x1="${F(Rr)}" y1="0" x2="${F(Rr)}" y2="${F(yd)}"/></g><g stroke="var(--hot)" stroke-width="${F(sw*2)}"><line x1="${F(-Rr)}" y1="${F(yd)}" x2="${F(Rr)}" y2="${F(yd)}"/><line x1="${F(-Rr)}" y1="${F(yd-fs*.6)}" x2="${F(-Rr)}" y2="${F(yd+fs*.6)}"/><line x1="${F(Rr)}" y1="${F(yd-fs*.6)}" x2="${F(Rr)}" y2="${F(yd+fs*.6)}"/></g>`+tx(0,yd+fs*1.9,"PCD = "+fx(P,3),fs*1.2,"var(--hot)",'font-weight="800"')+(O>0?tx(0,-ext-fs*1.2,"OD = "+f(O,1)+"  |  ⌀ سوراخ = "+f(H,1)+"  |  n = "+n,fs*1,"var(--mut)"):tx(0,-ext-fs*1.2,"⌀ سوراخ = "+f(H,1)+"  |  n = "+n,fs,"var(--mut)"));
+ const svg=`<div class="sheet"><svg class="tpl" style="--w:${F(2*m)}mm;min-width:0;max-width:560px;margin:auto;aspect-ratio:1/1.04" viewBox="${F(-m)} ${F(-m)} ${F(2*m)} ${F(2*m+fs*4)}">${g}</svg></div>`;
+ let kr="",hr="";for(let k=1;k<=Math.floor(n/2);k++)kr+=`<tr><td>${k}</td><td>${fx(ch(k),3)}</td><td>${fx(k*st,3)}°</td></tr>`;
+ hs.forEach((p,i)=>{hr+=`<tr><td>${i+1}</td><td>${fx((th0+st*i)%360,3)}°</td><td>${fx(p[0],3)}</td><td>${fx(p[1],3)}</td></tr>`});
+ let rv="";const c1=v("pcR"),eo=v("pcE"),ei=v("pcI");
+ if(c1>0)rv+=R("PCD از وتر اندازه‌گیری‌شده",fx(c1/Math.sin(Math.PI/n),3),"hot");
+ if(n%2==0&&eo>0)rv+=R("PCD از فاصلهٔ بیرونی لبه‌ها",fx(eo-H,3),"hot");
+ if(n%2==0&&ei>0)rv+=R("PCD از فاصلهٔ داخلی لبه‌ها",fx(ei+H,3),"hot");
+ o.innerHTML=`<div class="card"><h2>شماتیک و ابعاد (چاپ ۱:۱ برای شابلون سوراخکاری)</h2>${svg}${ov?'<p class="warn">وتر از قطر سوراخ کمتر است؛ سوراخ‌ها به هم می‌خورند.</p>':""}</div>`+
+ `<div class="card"><h2>نتایج</h2>${R("PCD",fx(P,3)+" mm")}${R("تعداد سوراخ n",n)}${R("زاویهٔ بین دو سوراخ مجاور (360/n)",fx(st,5)+"° = "+dms(st))}${R("وتر مرکز تا مرکز دو سوراخ مجاور",fx(ch(1),4)+" mm","hot")}${R("طول کمان بین دو سوراخ مجاور (π·PCD/n)",fx(Math.PI*P/n,3)+" mm")}${R("فاصلهٔ لبه تا لبهٔ دو سوراخ مجاور (وتر − قطر سوراخ)",fx(ch(1)-H,3)+" mm")}${n%2==0?R("فاصلهٔ بیرونی لبه تا لبهٔ دو سوراخ مقابل (PCD + قطر)",fx(P+H,3)+" mm")+R("فاصلهٔ داخلی لبه تا لبهٔ دو سوراخ مقابل (PCD − قطر)",fx(P-H,3)+" mm"):R("بیشترین فاصلهٔ مرکز تا مرکز (سوراخ تا دو سوراخ دورتر)",fx(ch(Math.floor(n/2)),4)+" mm")}${R("بازبینی: بیشترین اختلاف وتر از مختصات با فرمول",dev<1e-9?"0.000000 ✓":dev.toExponential(2))}${rv}<p class="note">برای پیاده‌کردن با پرگار: دهانهٔ پرگار را روی وتر تنظیم کنید و از سوراخ اول n بار پله بزنید. اگر وتر را گرد کنید، خطای مجموع روی سوراخ آخر دیده می‌شود. برای دقت بالا از مختصات جدول پایین استفاده کنید.</p></div>`+
+ `<div class="card"><h2>وتر بین سوراخ‌ها (k = تعداد پله)</h2><div class="tw"><table><tr><th>k</th><th>وتر (mm)</th><th>زاویه</th></tr>${kr}</table></div></div>`+
+ `<div class="card"><h2>مختصات مرکز سوراخ‌ها (مبدأ = مرکز فلنج، X راست و Y بالا)</h2><div class="tw"><table><tr><th>#</th><th>زاویه از محور X</th><th>X (mm)</th><th>Y (mm)</th></tr>${hr}</table></div></div>`;
+}
+function ltSvg(D,d,L,al){
+ const s=Math.min(360/L,125/D),x0=90,x1=x0+L*s,yc=115,a1=yc-D*s/2,b1=yc+D*s/2,a2=yc-d*s/2,b2=yc+d*s/2,F=x=>f(x,2);
+ const T=(x,y,t,col,rot,an)=>`<text x="${F(x)}" y="${F(y)}" font-size="13" font-weight="700" text-anchor="${an||"middle"}" fill="${col||"var(--ac)"}"${rot?` transform="rotate(${rot} ${F(x)} ${F(y)})"`:""}>${t}</text>`;
+ const vd=(x,ya,yb,xe,t)=>`<g stroke="var(--ac)" stroke-width="1.5"><line x1="${F(x)}" y1="${F(ya)}" x2="${F(x)}" y2="${F(yb)}"/><line x1="${F(x-5)}" y1="${F(ya)}" x2="${F(x+5)}" y2="${F(ya)}"/><line x1="${F(x-5)}" y1="${F(yb)}" x2="${F(x+5)}" y2="${F(yb)}"/></g><g stroke="var(--mut)" stroke-dasharray="4" stroke-width="1"><line x1="${F(xe)}" y1="${F(ya)}" x2="${F(x)}" y2="${F(ya)}"/><line x1="${F(xe)}" y1="${F(yb)}" x2="${F(x)}" y2="${F(yb)}"/></g>`+T(x-7,(ya+yb)/2,t,0,-90);
+ const r=Math.min(58,L*s*.4),ar=al*180/Math.PI,ex=x1-r*Math.cos(al),ey=a2-r*Math.sin(al);
+ return `<svg class="tpl" style="min-width:0;aspect-ratio:560/235" viewBox="0 0 560 235"><polygon points="${x0},${F(a1)} ${F(x1)},${F(a2)} ${F(x1)},${F(b2)} ${x0},${F(b1)}" fill="var(--acbg)" stroke="var(--ink)" stroke-width="2"/><line x1="${x0-30}" y1="${yc}" x2="${F(x1+30)}" y2="${yc}" stroke="var(--mut)" stroke-dasharray="9 4 2 4"/>`+
+ `<line x1="${F(x1-r*1.25)}" y1="${F(a2)}" x2="${F(x1+12)}" y2="${F(a2)}" stroke="var(--hot)" stroke-dasharray="5 3" stroke-width="1.2"/><path d="M${F(x1-r)},${F(a2)}A${F(r)} ${F(r)} 0 0 0 ${F(ex)},${F(ey)}" fill="none" stroke="var(--hot)" stroke-width="1.8"/>`+T(x1+10,a2-10,"α = "+fx(ar,4)+"°","var(--hot)",0,"start")+
+ vd(x0-35,a1,b1,x0,"D = "+fx(D,3))+vd(x1+38,a2,b2,x1,"d = "+fx(d,3))+`<g stroke="var(--mut)" stroke-dasharray="4" stroke-width="1"><line x1="${x0}" y1="${F(b1)}" x2="${x0}" y2="${F(b1+34)}"/><line x1="${F(x1)}" y1="${F(b2)}" x2="${F(x1)}" y2="${F(b1+34)}"/></g>`+dm(x0,x1,b1+34,"L = "+fx(L,3))+`</svg>`}
+function lathe(){
+ const mode=$("ltM").value,U=$("ltU").value,u=U=="in"?"in":"mm",o=$("ltOut"),pre=LTP.find(p=>p[0]==$("ltP").value),inc=$("ltT").value=="i";
+ let D=v("ltD"),d=v("ltd"),L=v("ltL"),err="";const Lw=v("ltW");
+ let al=((v("ltA")+v("ltI")/60+v("ltS")/3600)/(inc?2:1))*Math.PI/180;const usePre=!!pre&&pre[0]!="x"&&mode!="a";if(usePre)al=Math.atan(pre[2]/2);
+ if(mode=="a"){if(!(D>0)||!(L>0)||d<0)err="قطر بزرگ و طول باید مثبت و قطر کوچک نباید منفی باشد.";else if(D<=d)err="قطر بزرگ باید از قطر کوچک بزرگ‌تر باشد.";else al=Math.atan((D-d)/(2*L))}
+ else if(!(al>0)||al>=Math.PI/2)err="زاویه باید بزرگ‌تر از ۰ و کوچک‌تر از ۹۰ درجه باشد.";
+ else if(mode=="d"){if(!(D>0)||!(L>0))err="قطر بزرگ و طول را بنویسید.";else{d=D-2*L*Math.tan(al);if(d<0)err="قطر کوچک منفی می‌شود: با این زاویه و طول، مخروط قبل از رسیدن به طول کامل به نوک می‌رسد. حداکثر طول = "+fx(D/(2*Math.tan(al)),4)}}
+ else if(mode=="D"){if(!(d>=0)||!(L>0))err="قطر کوچک و طول را بنویسید.";else D=d+2*L*Math.tan(al)}
+ else if(mode=="L"){if(!(D>0)||d<0||D<=d)err="قطر بزرگ باید از قطر کوچک بزرگ‌تر باشد.";else L=(D-d)/(2*Math.tan(al))}
+ if(err){o.innerHTML='<p class="warn">'+err+'</p>';return}
+ const ta=Math.tan(al),T=(D-d)/L,ad=al*180/Math.PI,K=206264.806,sens=(1/(2*L))/(1+ta*ta)*.01*K,sensL=((D-d)/(2*L*L))/(1+ta*ta)*.01*K;
+ const alr=Math.round(ad*36000)/36000*Math.PI/180,Dchk=d+2*L*Math.tan(alr),Dchk0=d+2*L*ta;
+ let tb="";for(let i=0;i<=10;i++){const x=L*i/10;tb+=`<tr><td>${fx(x,3)}</td><td>${fx(L-x,3)}</td><td>${fx(d+2*x*ta,4)}</td></tr>`}
+ const cmp=(pre&&pre[0]!="x"&&mode=="a")?R("مقایسه با "+pre[1].split("—")[0].trim(),"زاویهٔ استاندارد "+dms(Math.atan(pre[2]/2)*180/Math.PI)+" | اختلاف "+fx((ad-Math.atan(pre[2]/2)*180/Math.PI)*3600,1)+"″"):"";
+ o.innerHTML=`<div class="sheet">${ltSvg(D,d,L,al)}</div>`+
+ R("نیم‌زاویه α (برای تنظیم اسلاید فوقانی)",dms(ad),"hot")+R("نیم‌زاویه به درجهٔ اعشاری",fx(ad,5)+"°","hot")+R("زاویهٔ کل مخروط (2α)",dms(2*ad)+" = "+fx(2*ad,5)+"°")+
+ R("قطر بزرگ D",fx(D,4)+" "+u)+R("قطر کوچک d",fx(d,4)+" "+u)+R("طول مخروط L",fx(L,4)+" "+u)+R("تفاوت قطرها (D−d)",fx(D-d,4)+" "+u)+R("تفاوت شعاع‌ها (D−d)/2",fx((D-d)/2,4)+" "+u)+
+ R("شیب مخروط روی قطر T = (D−d)/L",fx(T,6))+R("نسبت مخروط",d<D?"1 : "+fx(L/(D-d),4):"—")+R("درصد شیب روی قطر",fx(T*100,4)+"٪")+(U=="in"?R("مخروط بر فوت (TPF)",fx(T*12,5)+" in/ft"):R("تغییر قطر بر متر",fx(T*1000,4)+" mm/m"))+cmp+
+ '<h2 style="margin-top:.8rem">تنظیم دستگاه</h2>'+R("اسلاید فوقانی (Compound) نسبت به محور دستگاه",fx(ad,4)+"° = "+dms(ad))+R("اگر صفر اسلاید روی راستای عرضی (کراس‌اسلاید) است",fx(90-ad,4)+"° = "+dms(90-ad))+
+ (Lw>0?R("جابه‌جایی مرغک (دقیق، S = طول×sin α)",fx(Lw*Math.sin(al),3)+" "+u,"hot")+R("روش ساده (طول×tan α)",fx(Lw*ta,3)+" "+u+" | اختلاف "+fx(Lw*ta-Lw*Math.sin(al),3))+'<p class="note">طول قطعه را در امتداد محور خودش (بین دو مرکز) بگیرید. جابه‌جایی مرغک برای زاویه‌های بزرگ (بیش از حدود ۳ تا ۵ درجه) توصیه نمی‌شود، چون مرکزها خراب می‌شوند.</p>':"")+
+ '<h2 style="margin-top:.8rem">برنامه‌نویسی CNC (قطر)</h2><pre dir="ltr">سر کوچک در Z=0:   G01 X'+fx(d,3)+' Z0.   →   G01 X'+fx(D,3)+' Z-'+fx(L,3)+'\nسر بزرگ در Z=0:  G01 X'+fx(D,3)+' Z0.   →   G01 X'+fx(d,3)+' Z-'+fx(L,3)+'\nنموی نسبی: U'+fx(D-d,3)+' W-'+fx(L,3)+'  |  برنامه‌ریزی شعاعی: X'+fx(d/2,3)+' → X'+fx(D/2,3)+'</pre>'+
+ '<h2 style="margin-top:.8rem">بازبینی و حساسیت</h2>'+R("بازبینی: D از روی d و α",fx(Dchk0,6)+" "+u+(Math.abs(Dchk0-D)<1e-9?" ✓":" ✗"))+R("اثر گردکردن زاویه به ۰٫۱″ روی قطر بزرگ",fx(Dchk-D,6)+" "+u)+R("هر ۰٫۰۱ خطا در یک قطر ← تغییر زاویه",fx(sens,1)+"″")+R("هر ۰٫۰۱ خطا در طول ← تغییر زاویه",fx(sensL,1)+"″")+
+ '<h2 style="margin-top:.8rem">قطر در طول مخروط (برای اندازه‌گیری حین تراشکاری)</h2><div class="tw"><table><tr><th>فاصله از سر کوچک</th><th>فاصله از سر بزرگ</th><th>قطر</th></tr>'+tb+'</table></div>'+
+ '<p class="note">فرمول‌ها: tan α = (D−d)/(2L)، d = D − 2L·tan α، D = d + 2L·tan α، L = (D−d)/(2 tan α). L طول مخروط در راستای محور است. قبل از ساخت، یک‌بار مخروط را روی قطعهٔ آزمایشی بتراشید و با گیج یا ساینوس‌بار تأیید کنید.</p>';
+}
+function tools(){
+ const D1=v("wD"),t=v("wT"),L=v("wL"),kg=.02466*t*(D1-t),id=D1-2*t,wl=id*id*7.854e-4;
+ $("wOut").innerHTML=R("وزن فولاد",f(kg,2)+" kg/m")+R("وزن کل لوله",f(kg*L,1)+" kg")+R("حجم داخلی",f(wl,2)+" L/m")+R("وزن با آب",f((kg+wl)*L,1)+" kg");
+ $("sOut").innerHTML=R("اختلاف ارتفاع",f(v("sL")*v("sP")/100,1)+" mm");
+ $("eOut").innerHTML=R("تغییر طول",f(v("eL")*1000*v("eM")*1e-6*v("eT"),1)+" mm","hot");
+ $("bkOut").innerHTML=R("طول کمان خط مرکز",f(Math.PI*v("bR")*v("bA")/180,1)+" mm");
+ const i=v("iM")/25.4,w=Math.floor(i);let q=Math.round((i-w)*16);let W=w;if(q==16){W++;q=0}
+ let n=q,m=16;while(n&&n%2==0){n/=2;m/=2}
+ $("iOut").innerHTML=R("اینچ اعشاری",f(i,3)+"″")+R("نزدیک‌ترین ۱/۱۶",(W?W+" ":"")+(q?n+"/"+m:W?"":"0")+"″");
+}
+function run(){[branch,offset,mitre,red,pcd,lathe,tools].forEach(fn=>{try{fn()}catch(e){console.error(e);$("diag").className="warn";$("diag").textContent="خطا در "+fn.name+": "+e.message}})}
+document.addEventListener("input",e=>{if(e.target.type!="range")run()});document.addEventListener("change",e=>{if(e.target.type!="range")run()});
+$("diag").className="note";$("diag").textContent="✓ برنامه فعال است (نسخهٔ ۱۹)";
+run();
+$("clr").onclick=async()=>{try{if(navigator.serviceWorker)(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());if(window.caches)(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}location.reload()};
+const HOST=window.chrome&&window.chrome.webview;
+if(HOST){
+ const sb='font:600 .9rem Vazirmatn,Tahoma,sans-serif;padding:.45rem .8rem;border:1.5px solid var(--ac);background:var(--ac);color:var(--card);border-radius:6px;cursor:pointer';
+ const bar=document.createElement("div");bar.className="card noprint";bar.style.cssText="position:sticky;bottom:.4rem;z-index:6;border-color:var(--ac)";
+ bar.innerHTML=`<button id="swSk" style="${sb}">ارسال شابلون این تب به اسکچ سالیدورک</button>`;document.body.insertBefore(bar,document.querySelector("footer"));
+ const msg=(t,w)=>{$("diag").className=w?"warn":"note";$("diag").textContent=t};
+ $("swSk").onclick=()=>{const k={0:"branch",2:"mitre",3:"reducer"}[ACT];if(!k||!OUT[k]){msg("این تب شابلون قابل ارسال ندارد (برنچ، میتر، مخروط یا ردیوسر)",1);return}
+  HOST.postMessage(JSON.stringify({type:"sketch",name:k,polylines:OUT[k].polylines.map(pl=>pl.map(q=>[+q[0].toFixed(3),+q[1].toFixed(3)]))}));msg("در حال ارسال به سالیدورک...")};
+ ["hD","bD","mD","rA","rB","wD"].forEach(id=>{const b=document.createElement("button");b.textContent="📐 از سالیدورک";b.style.cssText=sb.replace("padding:.45rem .8rem","padding:.15rem .4rem")+";font-size:.72rem;margin-top:.2rem";b.onclick=()=>HOST.postMessage(JSON.stringify({type:"dia",target:id}));$(id).parentNode.appendChild(b)});
+ HOST.addEventListener("message",e=>{let m=e.data;if(typeof m=="string")m=JSON.parse(m);if(m.type=="dia"&&m.target){$(m.target).value=m.value;run();msg("قطر "+f(m.value,2)+" میلی‌متر از سالیدورک خوانده شد")}else if(m.type=="info")msg(m.text);else if(m.type=="err")msg(m.text,1)})}
+if(window.requestAnimationFrame)requestAnimationFrame(anLoop);
+{const dg=$("diag"),add=t=>{if(dg.className=="note")dg.textContent+=" | "+t};
+ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.match("index.html")).then(h=>add(h?"آمادهٔ استفاده بدون اینترنت ✓":"در حال ذخیرهٔ آفلاین...")).catch(()=>add("ذخیرهٔ آفلاین انجام نشد"))}
+ else add(location.protocol=="file:"?"فایل مستقیم باز شده است؛ برای نصب روی صفحهٔ اصلی و استفادهٔ آفلاین باید از آدرس https باز شود":"سرویس آفلاین در این مرورگر فعال نیست")}
+</script>
+</body>
+</html>
