@@ -1,39 +1,8 @@
-const CACHE = "fitter-v19";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-180.png",
-  "./sw.js"
-];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  e.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (!res || res.status !== 200 || res.type !== "basic") return res;
-        const clone = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, clone));
-        return res;
-      }).catch(() => caches.match("./index.html"));
-    })
-  );
-});
+const V="fitter-v22",F=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||!r.url.startsWith(self.location.origin))return;
+ e.respondWith((async()=>{const c=await caches.open(V),hit=await c.match(r,{ignoreSearch:true});
+  const net=fetch(r).then(n=>{if(n&&n.ok){c.put(r,n.clone());if(r.mode==="navigate"){c.put("index.html",n.clone());c.put("./",n.clone())}}return n}).catch(()=>null);
+  if(hit){e.waitUntil(net);return hit}
+  return (await net)||(r.mode==="navigate"?await c.match("index.html"):null)||Response.error()})())});

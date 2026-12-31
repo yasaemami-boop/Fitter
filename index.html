@@ -51,7 +51,11 @@ details{border-top:1px solid var(--line);padding:.3rem 0}summary{cursor:pointer;
 <label>قطر خارجی هدر<input id="hD" type="number" step="any" inputmode="decimal"></label>
 <label>سایز برنچ (اینچ)<select id="bS"></select></label>
 <label>قطر خارجی برنچ<input id="bD" type="number" step="any" inputmode="decimal"></label>
-<label>زاویهٔ برنچ با هدر (۲۰ تا ۹۰)<input id="ang" type="number" value="90" step="any"></label>
+<label>زاویهٔ برنچ با راستای هدر (۱۰ تا ۱۷۰ درجه)<input id="ang" type="number" value="90" step="any"></label>
+<label>نوع اتصال<select id="jT"><option value="o" selected>نشسته روی هدر (Set-on): سوراخ = قطر داخلی برنچ</option><option value="i">فرو رفته در هدر (Set-in): سوراخ = قطر خارجی برنچ</option></select></label>
+<label>ضخامت جدارهٔ هدر (mm)<input id="hW" type="number" step="any" value="9.53"></label>
+<label>ضخامت جدارهٔ برنچ (mm)<input id="bW" type="number" step="any" value="6.02"></label>
+<label>لقی سوراخ (فقط Set-in، mm)<input id="jC" type="number" step="any" value="0"></label>
 <label>آفست محور برنچ (۰ = هم‌مرکز)<input id="off" type="number" step="any" value="0"></label><label>تعداد ایستگاه<select id="div"><option>12</option><option selected>16</option><option>24</option></select></label>
 </div></div>
 <div id="bOut"></div>
@@ -163,7 +167,7 @@ details{border-top:1px solid var(--line);padding:.3rem 0}summary{cursor:pointer;
 Y = r·sinθ + e
 Z = s·cosα − r·cosθ·sinα   (در امتداد محور هدر)
 کمان = R·atan2(Y, X)       (روی محیط هدر)</pre>
-<p><b>روش کار:</b> سر برنچ را صاف ببرید. شابلون را دور آن ببندید و منحنی قرمز را علامت بزنید و ببرید. عمق هر ایستگاه از لبهٔ صاف اندازه گرفته می‌شود. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. لبهٔ چپ (صفر) سمت زاویهٔ باز و وسط شابلون سمت زاویهٔ تیز است. برای سوراخ هدر، تقاطع خط‌چین‌ها را روی نقطهٔ برخورد محور برنچ و هدر بگذارید. شرط: قطر برنچ (با آفست) داخل سطح هدر بماند.</p></details>
+<p><b>روش کار:</b> سر برنچ را صاف ببرید. شابلون را دور آن ببندید و منحنی قرمز را علامت بزنید و ببرید. عمق هر ایستگاه از لبهٔ صاف اندازه گرفته می‌شود. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. لبهٔ چپ (صفر) سمت زاویهٔ باز و وسط شابلون سمت زاویهٔ تیز است. برای سوراخ هدر، تقاطع خط‌چین‌ها را روی نقطهٔ برخورد محور برنچ و هدر بگذارید. شرط: قطر برنچ (با آفست) داخل سطح هدر بماند.</p><p><b>نوع اتصال:</b> «نشسته روی هدر (Set-on)»: انتهای برنچ روی سطح بیرونی هدر می‌نشیند و سوراخ هدر به اندازهٔ قطر داخلی برنچ باز می‌شود. «فرو رفته در هدر (Set-in)»: برنچ داخل سوراخی به اندازهٔ قطر خارجی (به‌علاوهٔ لقی) می‌رود و انتهایش تا سطح داخلی هدر رسم می‌شود. هر دو شابلون (برنچ و سوراخ) همیشه با همان نوع اتصال ساخته می‌شوند. خط قرمز لبهٔ بیرونی دیوارهٔ لوله و خط‌چین آبی لبهٔ داخلی است. اختلاف این دو، پخ لازم برای نشستن کامل را می‌دهد.</p><p><b>جهت‌گیری:</b> وقتی زاویه ۹۰ نیست، سمت تیز و سمت باز فرق می‌کند. صفر شابلون (لبهٔ چپ) سمت باز و وسط شابلون سمت تیز است. این برچسب‌ها روی خود شابلون هم چاپ می‌شوند.</p></details>
 
 <details><summary>۲. آفست و رولینگ آفست</summary>
 <pre dir="ltr">T (آفست واقعی)  = √(H² + V²)
@@ -241,7 +245,7 @@ d = D − 2L·tan α        D = d + 2L·tan α        L = (D − d) / (2·tan α
 </div>
 </section>
 
-<footer class="sub" style="text-align:center;margin-top:1.5rem">طراحی و ساخت: سعید امامی | نسخهٔ ۱۹</footer>
+<footer class="sub" style="text-align:center;margin-top:1.5rem">طراحی و ساخت: سعید امامی | نسخهٔ ۲۲</footer>
 <script>
 const NPS=[["1/2",21.3],["3/4",26.7],["1",33.4],["1¼",42.2],["1½",48.3],["2",60.3],["2½",73],["3",88.9],["4",114.3],["5",141.3],["6",168.3],["8",219.1],["10",273.1],["12",323.9],["14",355.6],["16",406.4],["18",457.2],["20",508],["24",609.6]];
 const NOM=[.5,.75,1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,14,16,18,20,24];
@@ -262,6 +266,8 @@ $("mS").innerHTML=MS.map((m,i)=>`<option value="${i}">${m.l}″</option>`).join(
 $("mS").onchange=()=>{mApply();run()};$("mSch").onchange=()=>{mApply();run()};$("mK").onchange=()=>{mApply();run()};
 $("mR").addEventListener("input",()=>{$("mK").value="x"});$("mW").addEventListener("input",()=>{$("mSch").value="x"});
 mApply();
+function brWalls(w){const h=MS.find(m=>m.l==NPS[+$("hS").value][0]),b=MS.find(m=>m.l==NPS[+$("bS").value][0]);if(w!="b"&&h)$("hW").value=h.w.std;if(w!="h"&&b)$("bW").value=b.w.std}
+$("hS").onchange=()=>{$("hD").value=NPS[$("hS").value][1];brWalls("h");run()};$("bS").onchange=()=>{$("bD").value=NPS[$("bS").value][1];brWalls("b");run()};brWalls();
 $("mTab").innerHTML='<table><tr><th>NPS ″</th><th>OD</th><th>STD</th><th>XS</th><th>SR 1D</th><th>LR 1.5D</th><th>2D</th><th>3D</th><th>5D</th></tr>'+MS.map((m,i)=>`<tr data-i="${i}" style="cursor:pointer"><td><b>${m.l}</b></td><td>${m.od}</td><td>${m.w.std}</td><td>${m.w.xs}</td>${[1,1.5,2,3,5].map(k=>`<td>${f(k*m.n*25.4,1)}</td>`).join("")}</tr>`).join("")+'</table>';
 $("mTab").onclick=e=>{const tr=e.target.closest?e.target.closest("tr"):null;if(tr&&tr.dataset.i!=null){$("mS").value=tr.dataset.i;mApply();run();const el=$("mOut");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 
@@ -271,43 +277,63 @@ const names=["شابلون برنچ","آفست","میتر","مخروط و ردی
 $("tabs").innerHTML=names.map((n,i)=>`<button data-i="${i}" class="${i?"":"on"}">${n}</button>`).join("");
 let ACT=0,OUT={};$("tabs").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;ACT=+i;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.i==i));document.querySelectorAll(".pane").forEach((p,j)=>p.classList.toggle("on",j==i))};
 
-function sheet(C,fn,n){
- const pts=[];let H=0;
- for(let k=0;k<=72;k++){const d=fn(k*Math.PI/36);pts.push([C*k/72,d]);H=Math.max(H,d)}
+function sheet(C,fn,n,fn2,marks){
+ const pts=[],pts2=[];let H=0;
+ for(let k=0;k<=72;k++){const t=k*Math.PI/36,d=fn(t);pts.push([C*k/72,d]);H=Math.max(H,d);if(fn2){const d2=fn2(t);pts2.push([C*k/72,d2]);H=Math.max(H,d2)}}
  const fs=Math.max(4,C/48),W=C+20;let st="";
  for(let k=0;k<=n;k++){const d=fn(2*Math.PI*k/n),x=C*k/n;
   st+=`<line x1="${x}" y1="0" x2="${x}" y2="${d}" stroke="var(--ac)" stroke-width=".4"/><text x="${x}" y="${-fs*.5}" font-size="${fs*.85}" text-anchor="middle" fill="var(--mut)">${f(C*k/n,1)}</text><text x="${x}" y="${d+fs*1.1}" font-size="${fs}" text-anchor="middle" fill="var(--hot)" font-weight="700">${f(d,1)}</text>`}
- const p=pts.map(q=>q.join(",")).join(" ");
- return {H,pts,svg:`<div class="sheet"><svg class="tpl" style="--w:${W}mm" viewBox="-10 ${-fs*2} ${W} ${H+fs*5}"><polygon points="0,0 ${p} ${C},0" fill="var(--acbg)"/><line x1="0" y1="0" x2="${C}" y2="0" stroke="var(--ink)" stroke-width=".8"/><polyline points="${p}" fill="none" stroke="var(--hot)" stroke-width="1.2"/>${st}</svg></div>`}
+ const mk=(x,an,t)=>t?`<text x="${x}" y="${-fs*2.3}" font-size="${fs*.95}" text-anchor="${an}" fill="var(--hot)" font-weight="800">${t}</text>`:"";
+ const p=pts.map(q=>q.join(",")).join(" "),p2=pts2.map(q=>q.join(",")).join(" ");
+ return {H,pts,svg:`<div class="sheet"><svg class="tpl" style="--w:${W}mm" viewBox="-10 ${-fs*4} ${W} ${H+fs*8}"><polygon points="0,0 ${p} ${C},0" fill="var(--acbg)"/><line x1="0" y1="0" x2="${C}" y2="0" stroke="var(--ink)" stroke-width=".8"/><polyline points="${p}" fill="none" stroke="var(--hot)" stroke-width="1.2"/>${fn2?`<polyline points="${p2}" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="${fs*.6} ${fs*.4}"/>`:""}${st}${marks?mk(0,"start",marks[0])+mk(C/2,"middle",marks[1])+mk(C,"end",marks[2]):""}${fn2?`<text x="${C/2}" y="${H+fs*3.6}" font-size="${fs*.9}" text-anchor="middle" fill="var(--mut)">خط قرمز = لبهٔ بیرونی دیوارهٔ لوله | خط‌چین آبی = لبهٔ داخلی (برای پخ)</text>`:""}</svg></div>`}
 }
+function brSide(a){
+ const cx=140,cy=118,hw=24,bw=15,L=92,ca=Math.cos(a),sa=Math.sin(a),ax=cx+L*ca,ay=cy-hw-L*sa+hw*0,bx=cx,by=cy;
+ const q=(x,y)=>f(x,1)+","+f(y,1),px=bw*sa,py=bw*ca,top={x:cx+L*ca,y:cy-L*sa};
+ const arcR=44,ae=[cx+arcR*ca,cy-arcR*sa];
+ const T=(x,y,t,c,an)=>`<text x="${f(x,1)}" y="${f(y,1)}" font-size="11.5" font-weight="700" text-anchor="${an||"middle"}" fill="${c||"var(--ink)"}">${t}</text>`;
+ return `<div class="sheet"><svg class="tpl" style="min-width:0;max-width:430px;margin:auto;aspect-ratio:300/165" viewBox="0 0 300 165"><rect x="6" y="${cy-hw}" width="288" height="${2*hw}" fill="var(--acbg)" stroke="var(--ink)" stroke-width="1.5"/><polygon points="${q(cx-px,cy-py)} ${q(top.x-px,top.y-py)} ${q(top.x+px,top.y+py)} ${q(cx+px,cy+py)}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="${cx-30}" y1="${cy}" x2="${cx+110}" y2="${cy}" stroke="var(--mut)" stroke-dasharray="6 3"/><line x1="${cx}" y1="${cy}" x2="${f(top.x,1)}" y2="${f(top.y,1)}" stroke="var(--mut)" stroke-dasharray="6 3"/><path d="M${cx+arcR},${cy}A${arcR} ${arcR} 0 0 0 ${f(ae[0],1)},${f(ae[1],1)}" fill="none" stroke="var(--hot)" stroke-width="1.6"/>`+
+  T(cx+arcR+8,cy-8,"α = "+f(a*180/Math.PI,2)+"°","var(--hot)","start")+T(cx+58,cy+hw+16,"سمت تیز","var(--hot)")+T(cx-62,cy+hw+16,"سمت باز (صفر شابلون)","var(--ac)")+T(150,14,"نمای کناری (غیرمقیاس): هدر افقی، برنچ به سمت راست خم شده","var(--mut)")+`<text x="${f(cx+58,1)}" y="${cy+hw+29}" font-size="10" text-anchor="middle" fill="var(--mut)">وسط شابلون</text></svg></div>`}
 function branch(){
- const Rh=v("hD")/2,r=v("bD")/2,e=v("off"),a=Math.min(90,Math.max(20,v("ang")))*D,n=+$("div").value,o=$("bOut"),sn=Math.sin(a),cs=Math.cos(a);
- if(r<=0||r+Math.abs(e)>Rh){o.innerHTML='<div class="card warn">قطر برنچ (با آفست) باید داخل سطح هدر بماند: قطر برنچ ≤ قطر هدر.</div>';return}
- const s=t=>(Math.sqrt(Rh*Rh-(r*Math.sin(t)+e)**2)-r*Math.cos(t)*cs)/sn;
- let sm=-1e9;for(let k=0;k<360;k++)sm=Math.max(sm,s(k*D));
- const C=2*Math.PI*r,sh=sheet(C,t=>sm-s(t),n);let rows="";
- for(let k=0;k<n;k++){const t=2*Math.PI*k/n,sx=s(t),X=sx*sn+r*Math.cos(t)*cs,Y=r*Math.sin(t)+e,Z=sx*cs-r*Math.cos(t)*sn;
-  rows+=`<tr><td>${k+1}</td><td>${f(C*k/n,1)}</td><td>${f(sm-sx,1)}</td><td>${f(Z,1)}</td><td>${f(Rh*Math.atan2(Y,X),1)}</td></tr>`}
- const hp=[],SP=[],P=t=>{const sx=s(t),X=sx*sn+r*Math.cos(t)*cs,Y=r*Math.sin(t)+e;return[Rh*Math.atan2(Y,X),-(sx*cs-r*Math.cos(t)*sn)]};
+ const Rh=v("hD")/2,r=v("bD")/2,e=v("off"),ht=Math.max(0,v("hW")),bt=Math.max(0,v("bW")),jt=$("jT").value,cl=Math.max(0,v("jC")),n=+$("div").value,o=$("bOut"),ain=v("ang");
+ const wr=t=>{o.innerHTML='<div class="card warn">'+t+'</div>'};
+ if(!(ain>0)||ain>=180){wr("زاویه باید بین ۰ و ۱۸۰ درجه باشد.");return}
+ let ad=ain>90?180-ain:ain,an2="";if(ain>90)an2="زاویهٔ واردشده بیش از ۹۰ بود؛ شابلون برای ۱۸۰ − زاویه ("+f(180-ain,2)+"°) ساخته شد. برنچ را به همان سمتی که تیز است خم کنید.";if(ad<10){ad=10;an2="زاویهٔ کمتر از ۱۰ درجه به ۱۰ درجه گرد شد.";}
+ const a=ad*D,sn=Math.sin(a),cs=Math.cos(a),Ri=Rh-ht,Rref=jt=="i"?Ri:Rh,ri=Math.max(r-bt,0),rh=jt=="i"?r+cl:ri;
+ if(r<=0||bt>=r)return wr("قطر برنچ یا ضخامت جدارهٔ برنچ نامعتبر است.");
+ if(ht>=Rh)return wr("ضخامت جدارهٔ هدر نامعتبر است.");
+ if(r+Math.abs(e)>=Rref)return wr("برنچ (با آفست) در سطح مرجع هدر جا نمی‌شود. قطر برنچ باید کوچک‌تر از قطر "+(jt=="i"?"داخلی":"خارجی")+" هدر باشد.");
+ if(rh+Math.abs(e)>=Rh)return wr("سوراخ هدر (با لقی و آفست) از سطح هدر بیرون می‌زند.");
+ const sf=(t,rad,RR)=>(Math.sqrt(RR*RR-(rad*Math.sin(t)+e)**2)-rad*Math.cos(t)*cs)/sn,so=t=>sf(t,r,Rref),si=t=>sf(t,ri,Rref);
+ let sm=-1e9;for(let k=0;k<720;k++){const t=k*Math.PI/360;sm=Math.max(sm,so(t),bt>0?si(t):-1e9)}
+ const C=2*Math.PI*r,dO=t=>sm-so(t),dI=t=>sm-si(t),mk=ad==90?["۰: خط راستای محور هدر","خط راستای محور هدر","۰: خط راستای محور هدر"]:["۰ = سمت باز","وسط = سمت تیز","۰ = سمت باز"];
+ const sh=sheet(C,dO,n,bt>0?dI:null,mk);let rows="";
+ const P=t=>{const sx=sf(t,rh,Rh),X=sx*sn+rh*Math.cos(t)*cs,Y=rh*Math.sin(t)+e;return[Rh*Math.atan2(Y,X),-(sx*cs-rh*Math.cos(t)*sn)]};
+ for(let k=0;k<n;k++){const t=2*Math.PI*k/n,hp1=P(t),dlt=si(t)-so(t),bv=bt>0?Math.atan(Math.abs(dlt)/bt)*180/Math.PI:0;
+  rows+=`<tr><td>${k+1}</td><td>${f(C*k/n,1)}</td><td>${f(dO(t),1)}</td>${bt>0?`<td>${f(dI(t),1)}</td><td>${Math.abs(dlt)<.05?"صاف":f(bv,1)+"° "+(dlt>0?"بیرونی":"داخلی")}</td>`:""}<td>${f(-hp1[1],1)}</td><td>${f(hp1[0],1)}</td></tr>`}
+ const hp=[],SP=[];
  for(let k=0;k<72;k++)hp.push(P(k*Math.PI/36));
  for(let k=0;k<n;k++)SP.push(P(2*Math.PI*k/n));
  const xs=hp.map(q=>q[0]),ys=hp.map(q=>q[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),fs=Math.max(3.5,Math.max(mxx-mnx,mxy-mny)/38);
- const x0=Math.min(mnx,0)-fs*7,x1=mxx+fs*3,y0=mny-fs*7,y1=mxy+fs*3,yt=mny-fs*1.5,xl=mnx-fs*1.5;
+ const x0=Math.min(mnx,0)-fs*7,x1=mxx+fs*3,y0=mny-fs*10,y1=mxy+fs*6,yt=mny-fs*1.5,xl=mnx-fs*1.5;
  const hs=hp.map(q=>q.map(z=>f(z,2)).join(",")).join(" "),ux=new Set,uy=new Set;let dd="";
  SP.forEach((q,k)=>{const ax=f(q[0],1),az=f(-q[1],1);
   if(!ux.has(ax)){ux.add(ax);dd+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[0]}" y2="${yt}" stroke="var(--ac)" stroke-width=".25" stroke-dasharray="1.5 1.5"/><text transform="translate(${q[0]+fs*.3} ${yt-fs*.3}) rotate(-90)" font-size="${fs*.8}" fill="var(--ink)">${ax}</text>`}
   if(!uy.has(az)){uy.add(az);dd+=`<line x1="${q[0]}" y1="${q[1]}" x2="${xl}" y2="${q[1]}" stroke="var(--ac)" stroke-width=".25" stroke-dasharray="1.5 1.5"/><text x="${xl-fs*.3}" y="${q[1]+fs*.3}" font-size="${fs*.8}" text-anchor="end" fill="var(--ink)">${az}</text>`}
   dd+=`<circle cx="${q[0]}" cy="${q[1]}" r="${fs*.3}" fill="var(--hot)"/><text x="${q[0]+fs*.5}" y="${q[1]-fs*.4}" font-size="${fs*.9}" font-weight="700" fill="var(--hot)">${k+1}</text>`});
- const hole=`<div class="sheet"><svg class="tpl" style="--w:${x1-x0}mm;min-width:0;max-width:560px;margin:auto" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><polygon points="${hs}" fill="var(--acbg)" stroke="var(--hot)" stroke-width="1.2"/><line x1="${x0}" x2="${x1}" y1="0" y2="0" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/><line x1="0" x2="0" y1="${y0}" y2="${y1}" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/>${dd}</svg></div>`;
- const spP=cylSpec(r,sh.H+Math.max(2*r,60),t=>sm-s(t),null,null),vbp=cylVb(spP);anReg("bp",u=>cylSvg(spP,u,vbp));const ymn=Math.min(...hp.map(q=>q[1])),ymx=Math.max(...hp.map(q=>q[1])),pdh=Math.max(30,Rh*.6),spH=cylSpec(Rh,ymx-ymn+2*pdh,null,null,hp.map(q=>[q[0],q[1]-ymn+pdh])),vbh=cylVb(spH);anReg("bh",u=>cylSvg(spH,u,vbh));
+ const ori=(ad==90?`<text x="${(x0+x1)/2}" y="${y0+fs*1.6}" font-size="${fs*1.05}" text-anchor="middle" fill="var(--hot)" font-weight="800">↑ بالا = یک سمت راستای محور هدر</text><text x="${(x0+x1)/2}" y="${mxy+fs*4}" font-size="${fs*1.05}" text-anchor="middle" fill="var(--hot)" font-weight="800">↓ پایین = سمت دیگر راستای محور هدر</text>`:`<text x="${(x0+x1)/2}" y="${y0+fs*1.6}" font-size="${fs*1.05}" text-anchor="middle" fill="var(--hot)" font-weight="800">↑ بالا = سمت تیز (جهت خم‌شدن برنچ)</text><text x="${(x0+x1)/2}" y="${mxy+fs*4}" font-size="${fs*1.05}" text-anchor="middle" fill="var(--hot)" font-weight="800">↓ پایین = سمت باز</text>`);
+ const hole=`<div class="sheet"><svg class="tpl" style="--w:${x1-x0}mm;min-width:0;max-width:560px;margin:auto" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><polygon points="${hs}" fill="var(--acbg)" stroke="var(--hot)" stroke-width="1.2"/><line x1="${x0}" x2="${x1}" y1="0" y2="0" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/><line x1="0" x2="0" y1="${y0}" y2="${y1}" stroke="var(--mut)" stroke-dasharray="4" stroke-width=".5"/>${dd}${ori}</svg></div>`;
+ const spP=cylSpec(r,sh.H+Math.max(2*r,60),dO,null,null),vbp=cylVb(spP);anReg("bp",u=>cylSvg(spP,u,vbp));const ymn=Math.min(...hp.map(q=>q[1])),ymx=Math.max(...hp.map(q=>q[1])),pdh=Math.max(30,Rh*.6),spH=cylSpec(Rh,ymx-ymn+2*pdh,null,null,hp.map(q=>[q[0],q[1]-ymn+pdh])),vbh=cylVb(spH);anReg("bh",u=>cylSvg(spH,u,vbh));
  OUT.branch={polylines:[[[0,0]].concat(sh.pts.map(q=>[q[0],-q[1]])).concat([[C,0]]),hp.map(q=>[q[0]-mnx+C+60,-q[1]])]};
- o.innerHTML=`<div class="card"><h2>شابلون برش سر برنچ (دور برنچ بپیچید، ۱:۱)</h2>${sh.svg}
- <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون دور برنچ</h2>${anHtml("bp",vbp)}<p class="note noprint">خط بالا = لبهٔ صاف لوله. عدد قرمز = مقدار برش از لبه. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. لبهٔ چپ (صفر) سمت زاویهٔ باز و وسط شابلون سمت زاویهٔ تیز است.</p></div>
+ const bevT=bt>0?'<th>برش لبهٔ داخلی</th><th>پخ لازم برای نشستن کامل</th>':'';
+ o.innerHTML=`<div class="card"><h2>شابلون برش سر برنچ (دور برنچ بپیچید، ۱:۱)</h2>${an2?'<p class="note warn">'+an2+'</p>':""}${brSide(a)}${sh.svg}
+ <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون دور برنچ</h2>${anHtml("bp",vbp)}<p class="note">خط بالا = لبهٔ صاف لوله. عدد قرمز = مقدار برش از لبه. اعداد بالای شابلون فاصله از لبهٔ چپ (mm) روی محیط‌اند. اگر آفست دارید: از سر آزاد لوله نگاه کنید، افزایش عدد شابلون (چپ به راست) خلاف عقربه‌های ساعت است. شابلون را طوری بپیچید که خط ۰ دقیقاً روی خطی از لوله بیفتد که در صفحهٔ شامل محور هدر و محور برنچ است (سمت باز).</p></div>
  <div class="card"><h2>شابلون سوراخ روی هدر (باز شده، ۱:۱)</h2>${hole}
- <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون سوراخ دور هدر</h2>${anHtml("bh",vbh)}${R("عرض شابلون هدر (در جهت محیط)",f(mxx-mnx,1))}${R("ارتفاع شابلون هدر (در امتداد محور)",f(mxy-mny,1))}<p class="note">تقاطع خط‌چین‌های خاکستری = نقطهٔ برخورد محور برنچ با هدر. عدد‌های بالا = فاصلهٔ کمانی هر ایستگاه از خط بالای هدر (خط‌چین عمودی). عدد‌های کنار = فاصله در امتداد محور هدر از محور برنچ (خط‌چین افقی). شمارهٔ قرمز = ردیف همان ایستگاه در جدول.</p></div>
- <div class="card"><h2>مشخصات و جدول ایستگاه‌ها</h2>${R("محیط برنچ (طول شابلون)",f(C,1))}${R("بیشترین عمق برش",f(sh.H,1),"hot")}${R("فاصلهٔ محور هدر تا نوک بلندتر",f(sm,1))}
+ <h2 style="margin-top:.6rem">انیمیشن پیچیده‌شدن شابلون سوراخ دور هدر</h2>${anHtml("bh",vbh)}${R("عرض شابلون هدر (در جهت محیط)",f(mxx-mnx,1))}${R("ارتفاع شابلون هدر (در امتداد محور)",f(mxy-mny,1))}<p class="note">تقاطع خط‌چین‌های خاکستری = نقطهٔ برخورد محور برنچ با هدر. عددهای بالا = فاصلهٔ کمانی هر ایستگاه از خط بالای هدر. عددهای کنار = فاصله در امتداد محور هدر از محور برنچ. شمارهٔ قرمز = ردیف همان ایستگاه در جدول.</p></div>
+ <div class="card"><h2>مشخصات و جدول ایستگاه‌ها</h2>${R("نوع اتصال",jt=="i"?"فرو رفته در هدر (Set-in)":"نشسته روی هدر (Set-on)")}${R("زاویهٔ مؤثر برنچ با هدر",f(ad,3)+"°")}${R("شعاع سطح هدر برای برش لبهٔ برنچ",f(Rref,2)+" mm")}${R("شعاع سوراخ هدر",f(rh,2)+" mm ("+(jt=="i"?"قطر خارجی برنچ + لقی":"قطر داخلی برنچ")+")")}${R("محیط برنچ (طول شابلون)",f(C,1))}${R("بیشترین عمق برش",f(sh.H,1),"hot")}${R("فاصلهٔ محور هدر تا نوک بلندتر",f(sm,1))}
  ${C>297?'<p class="note warn">طول شابلون بیشتر از A4 است. از کاغذ رول یا ورق نازک استفاده کنید.</p>':""}
- <div class="tw"><table><tr><th>#</th><th>فاصله روی محیط (mm)</th><th>برش از لبه</th><th>سوراخ هدر: در امتداد محور</th><th>سوراخ هدر: کمان از بالا</th></tr>${rows}</table></div></div>`;anWireX("bp");anWireX("bh");
+ <div class="tw"><table><tr><th>#</th><th>فاصله روی محیط (mm)</th><th>برش لبهٔ بیرونی</th>${bevT}<th>سوراخ هدر: در امتداد محور</th><th>سوراخ هدر: کمان از بالا</th></tr>${rows}</table></div>
+ <p class="note">برش را روی خط قرمز (لبهٔ بیرونی) بزنید و برای نشستن کامل، دیواره را تا خط‌چین آبی (لبهٔ داخلی) پخ بزنید. زاویهٔ پخ ستون جدول فقط برای تماس کامل لبه‌ها با هدر است و پخ جوش از آن جداست.</p></div>`;anWireX("bp");anWireX("bh");
 }
 function dm(x1,x2,y,t,c){c=c||"var(--ac)";return `<g stroke="${c}" stroke-width="1.5"><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/><line x1="${x1}" x2="${x1}" y1="${y-6}" y2="${y+6}"/><line x1="${x2}" x2="${x2}" y1="${y-6}" y2="${y+6}"/></g><text x="${(x1+x2)/2}" y="${y-8}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}" stroke="none">${t}</text>`}
 function tri(x,y,w,h,A,B,C,hot){const s=Math.min(w?230/w:1e9,h?130/h:1e9),W=w*s,H=h*s;
@@ -386,15 +412,16 @@ function anBuild(R1,R2,c,L,N,Fn){
  for(let i=1;i<N;i++){const a=nf(i-1),b=nf(i);th.push(Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))))}
  const cl=sg=>{const F=foldAt(m,th,0,sg);return Math.hypot(...[0,1,2].map(i=>F[N-1][1][i]-F[0][0][i]))},e1=cl(1),e2=cl(-1),sg=e1<=e2?1:-1,err=Math.min(e1,e2);
  const F0=foldAt(m,th,0,sg),mean=(j)=>[0,1,2].map(i=>F0.reduce((s,f)=>s+f[j][i],0)/N),Pc=mean(0),Qc=mean(3),nP=nrm3(crs([F0[N>>2][0][0]-F0[0][0][0],F0[N>>2][0][1]-F0[0][0][1],F0[N>>2][0][2]-F0[0][0][2]],[F0[N>>1][0][0]-F0[0][0][0],F0[N>>1][0][1]-F0[0][0][1],F0[N>>1][0][2]-F0[0][0][2]])),dq=nP[0]*(Qc[0]-Pc[0])+nP[1]*(Qc[1]-Pc[1])+nP[2]*(Qc[2]-Pc[2]),ax=dq<0?[-nP[0],-nP[1],-nP[2]]:nP,up=[0,-1,0],kk=crs(ax,up),kl=Math.hypot(...kk),psi=Math.atan2(kl,ax[0]*up[0]+ax[1]*up[1]+ax[2]*up[2]),kn=kl>1e-9?nrm3(kk):[0,0,1];
+ const Ra=rotA(kn,psi),v0=mv(Ra,[F0[0][0][0]-Pc[0],F0[0][0][1]-Pc[1],F0[0][0][2]-Pc[2]]),yw0=c>1e-9?Math.atan2(v0[2],v0[0])-Math.PI:0,yaw=yw0<-Math.PI?yw0+2*Math.PI:yw0,ywt=u=>{const t=Math.min(1,u/.4);return 1-t*t*(3-2*t)};
  const raw=[];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
- for(let j=0;j<=Fn;j++){const u=1-j/Fn,F=foldAt(m,th,u,sg),Rv=mm(rotA([1,0,0],(1-u)*AN_TILT),rotA(kn,(1-u)*psi)),V=F.map(f=>f.map(p=>mv(Rv,p))),cn=[0,1,2].map(i=>V.reduce((s,f)=>s+f.reduce((t,p)=>t+p[i],0),0)/(4*N));
+ for(let j=0;j<=Fn;j++){const u=1-j/Fn,F=foldAt(m,th,u,sg),Rv=mm(rotA([1,0,0],(1-u)*AN_TILT),mm(rotA([0,1,0],ywt(u)*yaw),rotA(kn,(1-u)*psi))),V=F.map(f=>f.map(p=>mv(Rv,p))),cn=[0,1,2].map(i=>V.reduce((s,f)=>s+f.reduce((t,p)=>t+p[i],0),0)/(4*N));
   const fs=V.map(f=>{const q=f.map(p=>[p[0]-cn[0],p[1]-cn[1],p[2]-cn[2]]);q.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});return q});raw.push(fs)}
- const W=x1-x0,H=y1-y0,pd=Math.max(W,H)*.06,sw=Math.max(W,H)/450,fr=raw.map(fs=>{
+ const W=x1-x0,H=y1-y0,pd=Math.max(W,H)*.06,sw=Math.max(W,H)/450,lm=c>1e-9?Math.max(W,H)*.2:0,ft=Math.max(W,H)/30,fr=raw.map(fs=>{
   const pl=fs.map(q=>{const n=nrm3(crs([q[1][0]-q[0][0],q[1][1]-q[0][1],q[1][2]-q[0][2]],[q[3][0]-q[0][0],q[3][1]-q[0][1],q[3][2]-q[0][2]])),z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;return{q,z,sh:.08+.5*(1-Math.abs(n[2]))}}).map((o,i)=>(o.i=i,o)).sort((a,b)=>a.z-b.z);
   const P=q=>q.map(p=>f(p[0],2)+","+f(p[1],2)).join(" ");
   const sm=(a,b)=>`<line x1="${f(a[0],2)}" y1="${f(a[1],2)}" x2="${f(b[0],2)}" y2="${f(b[1],2)}" stroke="var(--hot)" stroke-width="${f(sw*3,3)}" stroke-linecap="round"/>`;
-  return pl.map(o=>`<polygon points="${P(o.q)}" fill="var(--card)"/><polygon points="${P(o.q)}" fill="var(--ac)" fill-opacity="${f(o.sh,2)}" stroke="var(--ink)" stroke-width="${f(sw,3)}" stroke-linejoin="round"/>`+(o.i==0?sm(o.q[0],o.q[3]):"")+(o.i==N-1?sm(o.q[1],o.q[2]):"")).join("")});
- return {fr,vb:[x0-pd,y0-pd,W+2*pd,H+2*pd],err}}
+  return pl.map(o=>`<polygon points="${P(o.q)}" fill="var(--card)"/><polygon points="${P(o.q)}" fill="var(--ac)" fill-opacity="${f(o.sh,2)}" stroke="var(--ink)" stroke-width="${f(sw,3)}" stroke-linejoin="round"/>`+(o.i==0?sm(o.q[0],o.q[3]):"")+(o.i==N-1?sm(o.q[1],o.q[2]):"")).join("")+(c>1e-9?`<text x="${f((fs[0][0][0]+fs[0][3][0])/2-ft*.5,2)}" y="${f((fs[0][0][1]+fs[0][3][1])/2+ft*.3,2)}" font-size="${f(ft,2)}" text-anchor="end" fill="var(--hot)" font-weight="800">سمت صاف (درز)</text>`:"")});
+ return {fr,vb:[x0-pd-lm,y0-pd,W+2*pd+lm,H+2*pd],err}}
 const AN_TILT=.5,ANX={};
 function anReg(id,draw){const o=ANX[id]||(ANX[id]={u:0,p:0,dir:1,play:true,hold:.7});o.draw=draw;return o}
 function anHtml(id,vb){return `<div class="sheet"><svg class="tpl" style="min-width:0;aspect-ratio:${f(vb[2],2)}/${f(vb[3],2)}" viewBox="${vb.map(x=>f(x,2)).join(" ")}"><g id="g_${id}"></g></svg></div><div class="noprint" style="display:flex;gap:.6rem;align-items:center;margin:.5rem 0"><button id="b_${id}" style="font:600 .9rem Vazirmatn,Tahoma,sans-serif;padding:.4rem .8rem;border:1.5px solid var(--ac);background:var(--ac);color:var(--card);border-radius:6px;cursor:pointer"></button><input id="s_${id}" type="range" min="0" max="100" value="0" style="flex:1;padding:0" aria-label="درصد گسترده‌شدن"><b id="p_${id}" dir="ltr"></b></div><p class="note noprint">۰٪ = جمع‌شده (شکل واقعی لوله یا مخروط)، ۱۰۰٪ = شابلون گسترده. خط نارنجی = خط برش یا درز.</p>`}
@@ -579,7 +606,7 @@ function tools(){
 }
 function run(){[branch,offset,mitre,red,pcd,lathe,tools].forEach(fn=>{try{fn()}catch(e){console.error(e);$("diag").className="warn";$("diag").textContent="خطا در "+fn.name+": "+e.message}})}
 document.addEventListener("input",e=>{if(e.target.type!="range")run()});document.addEventListener("change",e=>{if(e.target.type!="range")run()});
-$("diag").className="note";$("diag").textContent="✓ برنامه فعال است (نسخهٔ ۱۹)";
+$("diag").className="note";$("diag").textContent="✓ برنامه فعال است (نسخهٔ ۲۲)";
 run();
 $("clr").onclick=async()=>{try{if(navigator.serviceWorker)(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());if(window.caches)(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}location.reload()};
 const HOST=window.chrome&&window.chrome.webview;
@@ -594,7 +621,8 @@ if(HOST){
  HOST.addEventListener("message",e=>{let m=e.data;if(typeof m=="string")m=JSON.parse(m);if(m.type=="dia"&&m.target){$(m.target).value=m.value;run();msg("قطر "+f(m.value,2)+" میلی‌متر از سالیدورک خوانده شد")}else if(m.type=="info")msg(m.text);else if(m.type=="err")msg(m.text,1)})}
 if(window.requestAnimationFrame)requestAnimationFrame(anLoop);
 {const dg=$("diag"),add=t=>{if(dg.className=="note")dg.textContent+=" | "+t};
- if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.match("index.html")).then(h=>add(h?"آمادهٔ استفاده بدون اینترنت ✓":"در حال ذخیرهٔ آفلاین...")).catch(()=>add("ذخیرهٔ آفلاین انجام نشد"))}
+ if(["appassets.androidplatform.net","fitter.local"].indexOf(location.hostname)>=0)add("نسخهٔ نصب‌شده: همیشه بدون اینترنت ✓");
+ else if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.match("index.html")).then(h=>add(h?"آمادهٔ استفاده بدون اینترنت ✓":"در حال ذخیرهٔ آفلاین...")).catch(()=>add("ذخیرهٔ آفلاین انجام نشد"))}
  else add(location.protocol=="file:"?"فایل مستقیم باز شده است؛ برای نصب روی صفحهٔ اصلی و استفادهٔ آفلاین باید از آدرس https باز شود":"سرویس آفلاین در این مرورگر فعال نیست")}
 </script>
 </body>
