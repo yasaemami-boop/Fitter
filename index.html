@@ -621,7 +621,8 @@ if(HOST){
  HOST.addEventListener("message",e=>{let m=e.data;if(typeof m=="string")m=JSON.parse(m);if(m.type=="dia"&&m.target){$(m.target).value=m.value;run();msg("قطر "+f(m.value,2)+" میلی‌متر از سالیدورک خوانده شد")}else if(m.type=="info")msg(m.text);else if(m.type=="err")msg(m.text,1)})}
 if(window.requestAnimationFrame)requestAnimationFrame(anLoop);
 {const dg=$("diag"),add=t=>{if(dg.className=="note")dg.textContent+=" | "+t};
- if(["appassets.androidplatform.net","fitter.local"].indexOf(location.hostname)>=0)add("نسخهٔ نصب‌شده: همیشه بدون اینترنت ✓");
+ if(navigator.userAgent.indexOf("FitterAndroid")>=0)add("نسخهٔ اندروید: همیشه بدون اینترنت ✓");
+ else if(["appassets.androidplatform.net","fitter.local"].indexOf(location.hostname)>=0)add("نسخهٔ نصب‌شده: همیشه بدون اینترنت ✓");
  else if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.match("index.html")).then(h=>add(h?"آمادهٔ استفاده بدون اینترنت ✓":"در حال ذخیرهٔ آفلاین...")).catch(()=>add("ذخیرهٔ آفلاین انجام نشد"))}
  else add(location.protocol=="file:"?"فایل مستقیم باز شده است؛ برای نصب روی صفحهٔ اصلی و استفادهٔ آفلاین باید از آدرس https باز شود":"سرویس آفلاین در این مرورگر فعال نیست")}
 </script>
