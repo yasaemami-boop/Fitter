@@ -1,0 +1,59 @@
+name: Verify Android APK installation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-launch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: android-actions/setup-android@v4
+      - name: Install emulator and verification tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Download published APK
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/yasaemami-boop/Fitter/releases/download/android-v1.0/Fitter-Android.apk \
+            --output Fitter-Android.apk
+      - name: Verify signature, SDK range, and offline permissions
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose Fitter-Android.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging Fitter-Android.apk | grep -F "sdkVersion:'23'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging Fitter-Android.apk | grep -F "targetSdkVersion:'34'"
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions Fitter-Android.apk | grep -q "android.permission.INTERNET"; then
+            echo "APK unexpectedly requests internet access"
+            exit 1
+          fi
+      - name: Create Android emulator
+        run: |
+          printf 'no\n' | avdmanager create avd \
+            --force \
+            --name fitter-check \
+            --package "system-images;android-35;google_apis;x86_64" \
+            --device pixel_2
+      - name: Install and launch the released APK
+        run: |
+          "$ANDROID_HOME/emulator/emulator" -avd fitter-check \
+            -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect > /tmp/fitter-emulator.log 2>&1 &
+          adb wait-for-device
+          for attempt in $(seq 1 60); do
+            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
+              break
+            fi
+            sleep 5
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb install Fitter-Android.apk
+          adb shell am start -W -n com.yasaemami.fitter/.MainActivity
+          sleep 5
+          adb shell pidof com.yasaemami.fitter
+          adb shell uiautomator dump /sdcard/fitter-window.xml
+          adb exec-out cat /sdcard/fitter-window.xml > /tmp/fitter-window.xml
+          grep -F "دستیار فیتر پایپینگ" /tmp/fitter-window.xml
+          grep -F "نسخهٔ اندروید" /tmp/fitter-window.xml
