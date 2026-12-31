@@ -31,24 +31,31 @@ jobs:
           fi
       - name: Create Android emulator
         run: |
+          set -euo pipefail
           printf 'no\n' | avdmanager create avd \
             --force \
             --name fitter-check \
-            --package "system-images;android-35;google_apis;x86_64" \
-            --device pixel_2
+            --package "system-images;android-35;google_apis;x86_64"
       - name: Install and launch the released APK
         run: |
+          set -euo pipefail
           "$ANDROID_HOME/emulator/emulator" -avd fitter-check \
             -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect > /tmp/fitter-emulator.log 2>&1 &
-          adb wait-for-device
+          if ! timeout 180 adb wait-for-device; then
+            cat /tmp/fitter-emulator.log
+            exit 1
+          fi
           for attempt in $(seq 1 60); do
             if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
               break
             fi
             sleep 5
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
+            cat /tmp/fitter-emulator.log
+            exit 1
+          fi
           adb install Fitter-Android.apk
           adb shell am start -W -n com.yasaemami.fitter/.MainActivity
           sleep 5
