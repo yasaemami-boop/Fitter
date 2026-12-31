@@ -39,6 +39,7 @@ jobs:
       - name: Install and launch the released APK
         run: |
           set -euo pipefail
+          sudo chmod a+rw /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -avd fitter-check \
             -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect > /tmp/fitter-emulator.log 2>&1 &
