@@ -5,7 +5,7 @@
 <title>دستیار فیتر پایپینگ</title>
 <meta name="claude:search" content="ابزار فارسی برای فیترهای پایپینگ: شابلون برنچ و سرِ هدر با ترسیم در مقیاس واقعی، آفست و رولینگ آفست، زانوی میتر، وزن و شیب و انبساط حرارتی. شبیه دفترچهٔ محاسبات کارگاهی.">
 <meta name="author" content="سعید امامی"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="theme-color" content="#0e6a70"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فیتر">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="theme-color" content="#0e6a70"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فیتر">
 <style>
 :root{--bg:#e8ece8;--card:#f8faf7;--ink:#17262e;--mut:#5b6b72;--line:#c3ccc6;--ac:#0e6a70;--hot:#b4540a;--acbg:#d4e8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191d;--card:#18232a;--ink:#e4ecea;--mut:#92a3a8;--line:#2c3c44;--ac:#4cc3c8;--hot:#f0a35a;--acbg:#1d3a3e}}
@@ -606,7 +606,7 @@ function tools(){
 }
 function run(){[branch,offset,mitre,red,pcd,lathe,tools].forEach(fn=>{try{fn()}catch(e){console.error(e);$("diag").className="warn";$("diag").textContent="خطا در "+fn.name+": "+e.message}})}
 document.addEventListener("input",e=>{if(e.target.type!="range")run()});document.addEventListener("change",e=>{if(e.target.type!="range")run()});
-$("diag").className="note";$("diag").textContent="✓ برنامه فعال است (نسخهٔ ۲۲)";
+$("diag").className="note";$("diag").textContent="✓ برنامه فعال است (نسخهٔ ۲۳)";
 run();
 $("clr").onclick=async()=>{try{if(navigator.serviceWorker)(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());if(window.caches)(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}location.reload()};
 const HOST=window.chrome&&window.chrome.webview;
